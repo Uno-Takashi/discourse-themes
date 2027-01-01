@@ -1,0 +1,295 @@
+// Primer CSS 22.3.5 for Discourse, 0.1.0. Made by a build: https://github.com/Uno-Takashi/discourse-themes
+:root:not(._) {
+    --font-family: var(--dt-font);
+    --heading-font-family: var(--dt-font-heading, var(--dt-font));
+    --d-font-family--monospace: var(--dt-font-mono);
+    --d-border-radius: var(--dt-radius);
+    --d-border-radius-large: var(--dt-radius-large, calc(var(--dt-radius) * 1.5));
+    --d-button-border-radius: var(--dt-radius);
+    --d-input-border-radius: var(--dt-radius);
+    --d-nav-pill-border-radius: var(--dt-radius);
+    --d-tag-border-radius: var(--dt-radius);
+    --token-radius-normal: var(--dt-radius);
+    --primary-very-low: color-mix(in srgb, var(--dt-text) 5%, var(--dt-page));
+    --primary-50: var(--primary-very-low);
+    --primary-low: color-mix(in srgb, var(--dt-text) 12%, var(--dt-page));
+    --primary-100: color-mix(in srgb, var(--dt-text) 8%, var(--dt-page));
+    --primary-200: var(--primary-low);
+    --primary-low-mid: color-mix(in srgb, var(--dt-text) 30%, var(--dt-page));
+    --primary-300: color-mix(in srgb, var(--dt-text) 24%, var(--dt-page));
+    --primary-400: var(--primary-low-mid);
+
+    --tertiary-25: color-mix(in srgb, var(--dt-link) 5%, var(--dt-page));
+    --tertiary-50: color-mix(in srgb, var(--dt-link) 8%, var(--dt-page));
+    --tertiary-100: color-mix(in srgb, var(--dt-link) 10%, var(--dt-page));
+    --tertiary-200: color-mix(in srgb, var(--dt-link) 14%, var(--dt-page));
+    --tertiary-300: color-mix(in srgb, var(--dt-link) 18%, var(--dt-page));
+    --tertiary-400: color-mix(in srgb, var(--dt-link) 24%, var(--dt-page));
+    --tertiary-very-low: var(--tertiary-50);
+    --tertiary-low: var(--tertiary-200);
+    --primary-medium: var(--dt-muted);
+    --hljs-comment: color-mix(in srgb, var(--dt-muted) 75%, var(--dt-text));
+    --hljs-bg: color-mix(in srgb, var(--primary-very-low) 50%, var(--secondary));
+    --primary-low-mid-or-secondary-high: var(--dt-muted);
+    --primary-low-mid-or-secondary-low: var(--dt-muted);
+    --primary-med-or-secondary-med: var(--dt-muted);
+    --primary-med-or-secondary-high: var(--dt-muted);
+    --primary-high-or-secondary-low: color-mix(in srgb, var(--dt-muted) 50%, var(--dt-text));
+    --primary-600: var(--dt-muted);
+    --primary-700: var(--dt-muted);
+    --primary-800: var(--dt-muted-strong, var(--dt-muted));
+    --header_primary-medium: var(--dt-header-muted, var(--dt-muted));
+    --header_primary-high: var(--dt-header-muted, var(--dt-muted));
+    --primary-high: var(--dt-muted-strong, var(--dt-muted));
+
+    --content-border-color: var(--dt-border);
+    --input-border-color: var(--dt-input-border, var(--dt-border));
+    --token-color-border-default: var(--dt-border);
+    --token-color-border-input: var(--dt-input-border, var(--dt-border));
+    --token-color-border-focused: var(--dt-ring, var(--dt-accent));
+    --d-content-background: var(--secondary);
+    --d-link-color: var(--dt-link);
+    --d-input-focused-color: var(--dt-ring, var(--dt-accent));
+    --d-hover: var(--dt-hover);
+    --d-selected: var(--dt-selected);
+    --d-selected-text-color: var(--dt-selected-text);
+    --d-button-default-icon-color: currentcolor;
+    --d-button-default-icon-color--hover: currentcolor;
+    --d-button-primary-icon-color: currentcolor;
+    --d-button-primary-icon-color--hover: currentcolor;
+    --d-button-danger-icon-color: currentcolor;
+    --d-button-danger-icon-color--hover: currentcolor;
+    --d-button-default-bg-color: var(--dt-button, var(--dt-hover));
+    --d-button-default-bg-color--hover: var(--dt-button-hover, var(--dt-selected));
+    --d-button-default-text-color: var(--dt-text);
+    --d-button-default-text-color--hover: var(--dt-text);
+    --d-button-primary-bg-color: var(--dt-accent);
+    --d-button-primary-text-color: var(--dt-on-accent);
+    --d-button-primary-text-color--hover: var(--dt-on-accent);
+    --d-button-flat-text-color: var(--dt-link);
+    --d-button-flat-icon-color: var(--dt-muted);
+
+    --d-nav-color: var(--dt-nav, var(--dt-muted));
+    --d-nav-color--hover: var(--dt-nav-active, var(--dt-text));
+    --d-nav-color--active: var(--dt-nav-active, var(--dt-text));
+    --d-nav-bg-color--hover: var(--dt-nav-hover-background, transparent);
+    --d-nav-bg-color--active: var(--dt-nav-active-background, transparent);
+
+    --d-sidebar-background: var(--dt-sidebar);
+    --d-sidebar-footer-fade: var(--dt-sidebar);
+    --d-sidebar-border-color: var(--dt-border);
+    --d-sidebar-link-color: var(--dt-sidebar-text, var(--dt-text));
+    --d-sidebar-highlight-background: var(--dt-hover);
+    --d-sidebar-highlight-color: var(--dt-text);
+    --d-sidebar-active-background: var(--dt-selected);
+    --d-sidebar-active-color: var(--dt-selected-text);
+    --d-sidebar-active-font-weight: 500;
+
+    --shadow-header: var(--dt-header-shadow, 0 1px 0 0 var(--dt-border));
+    --shadow-dropdown: var(--dt-shadow);
+    --shadow-menu-panel: var(--dt-shadow);
+    --shadow-card: var(--dt-shadow);
+    --shadow-modal: var(--dt-shadow);
+}
+:root {
+  --lib-bgColor-success-emphasis: #1f883d;
+  --lib-button-primary-bgColor-active: #197935;
+  --lib-button-primary-bgColor-disabled: #95d8a6;
+  --lib-button-primary-bgColor-hover: #1c8139;
+  --lib-fgColor-danger: #d1242f;
+  --lib-bgColor-danger-emphasis: #cf222e;
+  --lib-bgColor-disabled: #eff2f5;
+  --lib-bgColor-muted: #f6f8fa;
+  --lib-bgColor-neutral-muted: #818b981f;
+  --lib-borderColor-accent-emphasis: #0969da;
+  --lib-borderColor-default: #d1d9e0;
+  --lib-borderColor-disabled: #818b981a;
+  --lib-button-danger-bgColor-active: #a40e26;
+  --lib-button-danger-fgColor-disabled: #d1242f80;
+  --lib-button-danger-fgColor-rest: var(--lib-fgColor-danger);
+  --lib-button-danger-shadow-selected: inset 0 1px 0 0 #4c001433;
+  --lib-button-primary-bgColor-rest: var(--lib-bgColor-success-emphasis);
+  --lib-button-primary-borderColor-disabled: var(--lib-button-primary-bgColor-disabled);
+  --lib-button-primary-shadow-selected: inset 0 1px 0 0 #002d114d;
+  --lib-control-bgColor-active: #e6eaef;
+  --lib-control-bgColor-hover: #eff2f5;
+  --lib-control-bgColor-rest: #f6f8fa;
+  --lib-control-fgColor-rest: #25292e;
+  --lib-fgColor-accent: #0969da;
+  --lib-fgColor-attention: #9a6700;
+  --lib-fgColor-disabled: #818b98;
+  --lib-fgColor-muted: #59636e;
+  --lib-fgColor-success: #1a7f37;
+  --lib-bgColor-default: #fff;
+  --lib-borderColor-translucent: #1f232826;
+  --lib-button-danger-bgColor-hover: var(--lib-bgColor-danger-emphasis);
+  --lib-button-danger-fgColor-active: #fff;
+  --lib-button-danger-fgColor-hover: #fff;
+  --lib-button-default-bgColor-active: var(--lib-control-bgColor-active);
+  --lib-button-default-bgColor-hover: var(--lib-control-bgColor-hover);
+  --lib-button-default-bgColor-rest: var(--lib-control-bgColor-rest);
+  --lib-button-default-bgColor-selected: var(--lib-control-bgColor-active);
+  --lib-button-default-fgColor-rest: var(--lib-control-fgColor-rest);
+  --lib-button-default-shadow-resting: 0 1px 0 0 #1f23280a;
+  --lib-button-primary-fgColor-disabled: #fffc;
+  --lib-control-bgColor-disabled: var(--lib-bgColor-disabled);
+  --lib-control-borderColor-disabled: var(--lib-borderColor-disabled);
+  --lib-control-borderColor-rest: var(--lib-borderColor-default);
+  --lib-control-fgColor-disabled: var(--lib-fgColor-disabled);
+  --lib-fgColor-default: #1f2328;
+  --lib-fgColor-onEmphasis: #fff;
+  --lib-fgColor-white: #fff;
+  --lib-focus-outline-color: var(--lib-borderColor-accent-emphasis);
+  --lib-shadow-inset: inset 0 1px 0 0 #1f23280a;
+  --lib-shadow-resting-small: 0 1px 1px 0 #1f23280a, 0 1px 2px 0 #1f232808;
+  --lib-button-danger-bgColor-disabled: var(--lib-control-bgColor-disabled);
+  --lib-button-default-bgColor-disabled: var(--lib-control-bgColor-disabled);
+  --lib-button-default-borderColor-active: var(--lib-control-borderColor-rest);
+  --lib-button-default-borderColor-disabled: var(--lib-control-borderColor-disabled);
+  --lib-button-default-borderColor-rest: var(--lib-control-borderColor-rest);
+  --lib-button-primary-borderColor-rest: var(--lib-borderColor-translucent);
+  --lib-button-primary-fgColor-rest: var(--lib-fgColor-white);
+  --lib-focus-outlineColor: var(--lib-focus-outline-color);
+  --lib-button-danger-borderColor-hover: var(--lib-button-primary-borderColor-rest);
+  --lib-button-default-borderColor-hover: var(--lib-button-default-borderColor-rest);
+  --lib-button-primary-borderColor-hover: var(--lib-button-primary-borderColor-rest);
+  --lib-button-danger-borderColor-active: var(--lib-button-danger-borderColor-hover);
+}
+
+:root {
+  --lib-base-size-16: 1rem;
+  --lib-base-size-24: 1.5rem;
+  --lib-base-size-8: .5rem;
+  --lib-base-text-weight-medium: 500;
+}
+
+@custom-media --viewportRange-landscape (orientation: landscape);
+
+@custom-media --viewportRange-narrow (max-width: calc(48rem - .02px));
+
+@custom-media --viewportRange-narrowLandscape ((max-width: calc(63.25rem - .02px)) and (max-height: calc(34rem - .02px)) and (orientation: landscape));
+
+@custom-media --viewportRange-portrait (orientation: portrait);
+
+@custom-media --viewportRange-regular (min-width: 48rem);
+
+@custom-media --viewportRange-wide (min-width: 87.5rem);
+
+@supports (-webkit-touch-callout: none) {
+}
+
+:root {
+    --dt-page: var(--lib-bgColor-default);
+    --dt-text: var(--lib-fgColor-default);
+    --dt-muted: var(--lib-fgColor-muted);
+    --dt-border: var(--lib-borderColor-default);
+    --dt-accent: var(--lib-button-primary-bgColor-rest);
+    --dt-on-accent: #fff;
+    --dt-link: var(--lib-fgColor-accent);
+    --dt-hover: var(--lib-bgColor-muted);
+    --dt-selected: var(--lib-bgColor-neutral-muted);
+    --dt-selected-text: var(--lib-fgColor-default);
+    --dt-danger: var(--lib-fgColor-danger);
+    --dt-success: var(--lib-fgColor-success);
+    --dt-warning: var(--lib-fgColor-attention);
+    --dt-header: var(--lib-bgColor-muted);
+    --dt-header-text: var(--lib-fgColor-default);
+    --dt-sidebar: var(--lib-bgColor-default);
+    --dt-radius: 6px;
+    --dt-radius-large: 12px;
+    --dt-shadow: 0 8px 24px rgb(1 4 9 / 0.2);
+    --dt-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --dt-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --dt-nav: var(--lib-fgColor-default);
+    --dt-nav-line: #fd8c73;
+}
+
+@if schemeType() == "dark" {
+:root {
+  --lib-button-danger-fgColor-rest: #fa5e55;
+  --lib-button-primary-bgColor-active: #2e9a40;
+  --lib-button-primary-bgColor-disabled: #105823;
+  --lib-button-primary-bgColor-hover: #29903b;
+  --lib-button-primary-borderColor-disabled: #105823;
+  --lib-fgColor-accent: #4493f8;
+  --lib-bgColor-danger-emphasis: #da3633;
+  --lib-bgColor-default: #0d1117;
+  --lib-bgColor-disabled: #212830;
+  --lib-bgColor-muted: #151b23;
+  --lib-bgColor-neutral-muted: #656c7633;
+  --lib-bgColor-success-emphasis: #238636;
+  --lib-borderColor-accent-emphasis: #1f6feb;
+  --lib-borderColor-default: #3d444d;
+  --lib-borderColor-disabled: #656c761a;
+  --lib-button-danger-bgColor-hover: #b62324;
+  --lib-button-danger-shadow-selected: 0 0 0 0 #0000;
+  --lib-button-default-shadow-resting: 0 0 0 0 #0000;
+  --lib-button-primary-shadow-selected: 0 0 0 0 #0000;
+  --lib-control-bgColor-active: #2a313c;
+  --lib-control-bgColor-hover: #262c36;
+  --lib-control-bgColor-rest: #212830;
+  --lib-fgColor-attention: #d29922;
+  --lib-fgColor-danger: #f85149;
+  --lib-fgColor-default: #f0f6fc;
+  --lib-fgColor-disabled: #656c76;
+  --lib-fgColor-muted: #9198a1;
+  --lib-fgColor-success: #3fb950;
+  --lib-borderColor-translucent: #ffffff26;
+  --lib-button-danger-bgColor-active: var(--lib-bgColor-danger-emphasis);
+  --lib-button-danger-fgColor-active: #fff;
+  --lib-button-danger-fgColor-disabled: #f8514980;
+  --lib-button-danger-fgColor-hover: #fff;
+  --lib-button-default-bgColor-active: var(--lib-control-bgColor-active);
+  --lib-button-default-bgColor-hover: var(--lib-control-bgColor-hover);
+  --lib-button-default-bgColor-rest: var(--lib-control-bgColor-rest);
+  --lib-button-default-bgColor-selected: var(--lib-control-bgColor-active);
+  --lib-button-primary-bgColor-rest: var(--lib-bgColor-success-emphasis);
+  --lib-button-primary-fgColor-disabled: #fff6;
+  --lib-control-bgColor-disabled: var(--lib-bgColor-disabled);
+  --lib-control-borderColor-disabled: var(--lib-borderColor-disabled);
+  --lib-control-borderColor-rest: var(--lib-borderColor-default);
+  --lib-control-fgColor-disabled: var(--lib-fgColor-disabled);
+  --lib-control-fgColor-rest: var(--lib-fgColor-default);
+  --lib-fgColor-onEmphasis: #fff;
+  --lib-fgColor-white: #fff;
+  --lib-focus-outline-color: var(--lib-borderColor-accent-emphasis);
+  --lib-shadow-inset: inset 0 1px 0 0 #0104093d;
+  --lib-shadow-resting-small: 0 1px 1px 0 #01040999, 0 1px 3px 0 #01040999;
+  --lib-button-danger-bgColor-disabled: var(--lib-control-bgColor-disabled);
+  --lib-button-default-bgColor-disabled: var(--lib-control-bgColor-disabled);
+  --lib-button-default-borderColor-disabled: var(--lib-control-borderColor-disabled);
+  --lib-button-default-borderColor-rest: var(--lib-control-borderColor-rest);
+  --lib-button-default-fgColor-rest: var(--lib-control-fgColor-rest);
+  --lib-button-primary-borderColor-rest: var(--lib-borderColor-translucent);
+  --lib-button-primary-fgColor-rest: var(--lib-fgColor-white);
+  --lib-focus-outlineColor: var(--lib-focus-outline-color);
+  --lib-button-danger-borderColor-hover: var(--lib-button-primary-borderColor-rest);
+  --lib-button-default-borderColor-active: var(--lib-button-default-borderColor-rest);
+  --lib-button-default-borderColor-hover: var(--lib-button-default-borderColor-rest);
+  --lib-button-primary-borderColor-hover: var(--lib-button-primary-borderColor-rest);
+  --lib-button-danger-borderColor-active: var(--lib-button-danger-borderColor-hover);
+}
+
+@custom-media --viewportRange-landscape (orientation: landscape);
+
+@custom-media --viewportRange-narrow (max-width: calc(48rem - .02px));
+
+@custom-media --viewportRange-narrowLandscape ((max-width: calc(63.25rem - .02px)) and (max-height: calc(34rem - .02px)) and (orientation: landscape));
+
+@custom-media --viewportRange-portrait (orientation: portrait);
+
+@custom-media --viewportRange-regular (min-width: 48rem);
+
+@custom-media --viewportRange-wide (min-width: 87.5rem);
+
+@supports (-webkit-touch-callout: none) {
+}
+
+html:not(._) :not(#_):where(select:not(.pika-select, .flatpickr-monthDropdown-months)):not(._) {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0iIzZlNzY4MSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNC40MjcgOS40MjdsMy4zOTYgMy4zOTZhLjI1MS4yNTEgMCAwMC4zNTQgMGwzLjM5Ni0zLjM5NkEuMjUuMjUgMCAwMDExLjM5NiA5SDQuNjA0YS4yNS4yNSAwIDAwLS4xNzcuNDI3ek00LjQyMyA2LjQ3TDcuODIgMy4wNzJhLjI1LjI1IDAgMDEuMzU0IDBMMTEuNTcgNi40N2EuMjUuMjUgMCAwMS0uMTc3LjQyN0g0LjZhLjI1LjI1IDAgMDEtLjE3Ny0uNDI3eiIgLz48L3N2Zz4=");
+}
+
+}
+:root {
+
+}
