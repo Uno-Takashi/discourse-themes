@@ -4,6 +4,7 @@
 # The tests sign in from one address, again and again.
 SiteSetting.max_logins_per_ip_per_hour = 1000
 SiteSetting.max_logins_per_ip_per_minute = 1000
+SiteSetting.rate_limit_search_user = 1000
 SiteSetting.title = "Test forum"
 # Discourse sets it on an admin's first visit, and two visits at once end in an error.
 SiteSetting.bypass_wizard_check = true
@@ -107,5 +108,8 @@ people.first.tap do |alice|
   SidebarSectionLink.where(user: alice).destroy_all
   categories.each_value { |category| SidebarSectionLink.create!(user: alice, linkable: category) }
 end
+
+# Discourse makes the list of users from time to time; a new forum has none yet.
+DirectoryItem.refresh!
 
 puts "topics: #{Topic.listable_topics.count}"

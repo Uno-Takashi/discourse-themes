@@ -74,6 +74,18 @@ export const cases: PageCase[] = [
         as: "alice",
         ready: ".fps-result"
     },
+    {
+        name: "search-menu",
+        path: topic,
+        as: "alice",
+        ready: ".topic-post .cooked table",
+        act: async page => {
+            await page.locator("#search-button").click();
+            await page.locator(".search-menu input").first().fill("forum");
+            await page.locator(".search-menu .extra-hint").first().waitFor();
+        }
+    },
+    { name: "users", path: "/u?period=all", as: "alice", ready: ".directory-table .username" },
     { name: "profile", path: "/u/alice/summary", as: "alice", ready: ".user-main .top-section" },
     {
         name: "preferences",
