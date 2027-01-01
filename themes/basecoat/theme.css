@@ -1,0 +1,32 @@
+:root {
+    --dt-page: var(--lib-background);
+    --dt-text: var(--lib-foreground);
+    --dt-muted: var(--lib-muted-foreground);
+    --dt-border: var(--lib-border);
+    --dt-input-border: var(--lib-input);
+    --dt-ring: var(--lib-ring);
+    --dt-accent: var(--lib-primary);
+    --dt-on-accent: var(--lib-primary-foreground);
+    --dt-link: var(--lib-primary);
+    --dt-hover: var(--lib-accent);
+    --dt-selected: var(--lib-accent);
+    --dt-selected-text: var(--lib-accent-foreground);
+    --dt-danger: var(--lib-destructive);
+    --dt-success: oklch(0.6 0.13 163);
+    --dt-warning: oklch(0.77 0.16 70);
+    --dt-header: var(--lib-background);
+    --dt-header-text: var(--lib-foreground);
+    --dt-sidebar: var(--lib-sidebar);
+    --dt-sidebar-text: var(--lib-sidebar-foreground);
+    --dt-radius: calc(var(--lib-radius) - 2px);
+    --dt-radius-large: var(--lib-radius);
+    --dt-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --dt-font: var(--lib-font-sans);
+    --dt-font-mono: var(--lib-font-mono);
+    --dt-nav-active-background: var(--lib-muted);
+}
+
+/* Basecoat's red on a tenth of it has 4.0:1. */
+.btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .no-text) {
+    color: color-mix(in oklab, var(--lib-destructive) 85%, var(--lib-foreground));
+}

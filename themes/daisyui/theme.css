@@ -1,0 +1,41 @@
+:root {
+    --dt-page: var(--lib-color-base-100);
+    --dt-text: var(--lib-color-base-content);
+    --dt-muted: color-mix(in oklab, var(--lib-color-base-content) 70%, transparent);
+    --dt-border: var(--lib-color-base-300);
+    --dt-input-border: color-mix(in oklab, var(--lib-color-base-content) 20%, transparent);
+    --dt-accent: var(--lib-color-primary);
+    --dt-on-accent: var(--lib-color-primary-content);
+    --dt-link: var(--lib-color-primary);
+    --dt-hover: var(--lib-color-base-200);
+    --dt-selected: color-mix(in oklab, var(--lib-color-base-content) 10%, var(--lib-color-base-100));
+    --dt-selected-text: var(--lib-color-base-content);
+    /* daisyUI's red is made to write on; as text on a white page it has 2.9:1. */
+    --dt-danger: color-mix(in oklab, var(--lib-color-error) 60%, var(--lib-color-base-content));
+    --dt-success: var(--lib-color-success);
+    --dt-warning: var(--lib-color-warning);
+    --dt-header: var(--lib-color-base-100);
+    --dt-header-text: var(--lib-color-base-content);
+    --dt-sidebar: var(--lib-color-base-200);
+    --dt-radius: var(--lib-radius-field);
+    --dt-radius-large: var(--lib-radius-box);
+    --dt-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --dt-font: ui-sans-serif, system-ui, sans-serif;
+    --dt-font-mono: ui-monospace, monospace;
+    --dt-nav-line: var(--lib-color-base-content);
+}
+/* daisyUI's fields are 20rem wide; Discourse gives the width to what is around them. */
+:is(.form-kit__control-input, .form-kit__control-textarea, .form-kit__control-select) {
+    width: 100%;
+}
+
+@dark {
+    /* daisyUI writes on its main colour in a very light blue, a hair too faint (4.1:1). */
+    :root {
+        --lib-color-primary-content: #fff;
+    }
+    /* The primary colour is made for the inside of a button; as text on a dark page it is too faint. */
+    :root {
+        --dt-link: color-mix(in oklab, var(--lib-color-primary) 55%, var(--lib-color-base-content));
+    }
+}

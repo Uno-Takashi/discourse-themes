@@ -1,0 +1,2 @@
+# gitleaks looks for keys and tokens in the whole history, in CI.
+# To allow a value that is no secret, add it here as `

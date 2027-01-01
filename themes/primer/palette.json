@@ -1,0 +1,30 @@
+{
+    "light": {
+        "primary": "1f2328",
+        "secondary": "ffffff",
+        "tertiary": "0969da",
+        "quaternary": "d1242f",
+        "header_background": "f6f8fa",
+        "header_primary": "1f2328",
+        "highlight": "9a6700",
+        "selected": "f0f1f2",
+        "hover": "f6f8fa",
+        "danger": "d1242f",
+        "success": "1a7f37",
+        "love": "d1242f"
+    },
+    "dark": {
+        "primary": "f0f6fc",
+        "secondary": "0d1117",
+        "tertiary": "4493f8",
+        "quaternary": "f85149",
+        "header_background": "151b23",
+        "header_primary": "f0f6fc",
+        "highlight": "d29922",
+        "selected": "1e232a",
+        "hover": "151b23",
+        "danger": "f85149",
+        "success": "3fb950",
+        "love": "f85149"
+    }
+}

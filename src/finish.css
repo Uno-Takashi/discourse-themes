@@ -1,0 +1,56 @@
+/* Layout that all themes share. */
+
+/* A library leaves the space between its parts to the page. */
+.alert {
+    margin-block-end: 1rem;
+}
+
+/* On these pages the label lies inside of the field and moves onto its frame: the sizes have to be Discourse's. */
+:is(.login-fullpage, .signup-fullpage, .invites-show, .password-reset-page)
+    .input-group
+    input:is([type="text"], [type="password"], [type="email"], [type="number"]) {
+    /* Oat lifts its fields by one, which would put them over their label. */
+    z-index: auto;
+    width: 100%;
+    height: auto;
+    margin-block-start: 0;
+    padding: 0.75em 0.77em !important;
+    font-size: inherit;
+    line-height: normal;
+}
+
+/* A link in a message has the colour of the message, which is made to be read on it. */
+:is(.alert, .form-kit__errors-summary) a:not(.btn) {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* The name of a key lies on a tint that makes the colour of less important text too faint. */
+.d-shortcut__key {
+    color: var(--primary);
+}
+
+/* `Reply` is a word to read, and seven tenths of a colour are too faint for that. */
+nav.post-controls .fade-out {
+    opacity: 1;
+}
+
+/* The sidebar of the admin interface has colours of its own, which Discourse mixes. */
+.admin-area .sidebar-wrapper .admin-panel {
+    --d-sidebar-admin-background: var(--dt-sidebar);
+    --d-sidebar-active-background: var(--dt-selected);
+    --d-sidebar-highlight-background: var(--dt-hover);
+}
+
+/* Discourse draws the line under the chosen tab in the colour of its text. */
+.nav-pills > li > a.active::after {
+    background-color: var(--dt-nav-line, transparent);
+}
+
+/* The button under them is as wide as the fields. */
+:is(.login-fullpage, .signup-fullpage, .invites-show, .password-reset-page)
+    :is(.login-page-cta, .signup-page-cta)
+    .btn-primary {
+    box-sizing: border-box;
+    width: 100%;
+}

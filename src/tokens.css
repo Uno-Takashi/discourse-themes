@@ -1,0 +1,102 @@
+/*
+ * What a theme says about itself (`--dt-*`, set in themes/<name>/theme.css), handed to everything of Discourse that a library
+ * has no part for. Discourse's own colours come from the palette (about.json), which is made from the same variables.
+ */
+:root {
+    --font-family: var(--dt-font);
+    --heading-font-family: var(--dt-font-heading, var(--dt-font));
+    --d-font-family--monospace: var(--dt-font-mono);
+    --d-border-radius: var(--dt-radius);
+    --d-border-radius-large: var(--dt-radius-large, calc(var(--dt-radius) * 1.5));
+    --d-button-border-radius: var(--dt-radius);
+    --d-input-border-radius: var(--dt-radius);
+    --d-nav-pill-border-radius: var(--dt-radius);
+    --d-tag-border-radius: var(--dt-radius);
+    --token-radius-normal: var(--dt-radius);
+
+    /* Discourse raises the saturation of its tints; a page that is a little blue gets very blue frames. */
+    --primary-very-low: color-mix(in srgb, var(--dt-text) 5%, var(--dt-page));
+    --primary-50: var(--primary-very-low);
+    --primary-low: color-mix(in srgb, var(--dt-text) 12%, var(--dt-page));
+    --primary-100: color-mix(in srgb, var(--dt-text) 8%, var(--dt-page));
+    --primary-200: var(--primary-low);
+    --primary-low-mid: color-mix(in srgb, var(--dt-text) 30%, var(--dt-page));
+    --primary-300: color-mix(in srgb, var(--dt-text) 24%, var(--dt-page));
+    --primary-400: var(--primary-low-mid);
+
+    --tertiary-25: color-mix(in srgb, var(--dt-link) 5%, var(--dt-page));
+    --tertiary-50: color-mix(in srgb, var(--dt-link) 8%, var(--dt-page));
+    --tertiary-100: color-mix(in srgb, var(--dt-link) 10%, var(--dt-page));
+    --tertiary-200: color-mix(in srgb, var(--dt-link) 14%, var(--dt-page));
+    --tertiary-300: color-mix(in srgb, var(--dt-link) 18%, var(--dt-page));
+    --tertiary-400: color-mix(in srgb, var(--dt-link) 24%, var(--dt-page));
+    --tertiary-very-low: var(--tertiary-50);
+    --tertiary-low: var(--tertiary-200);
+
+    /* Discourse mixes its shades for less important text itself; they are too faint to read (3.2:1 on white). */
+    --primary-medium: var(--dt-muted);
+    --hljs-comment: color-mix(in srgb, var(--dt-muted) 75%, var(--dt-text));
+    --hljs-bg: color-mix(in srgb, var(--primary-very-low) 50%, var(--secondary));
+    --primary-low-mid-or-secondary-high: var(--dt-muted);
+    --primary-low-mid-or-secondary-low: var(--dt-muted);
+    --primary-med-or-secondary-med: var(--dt-muted);
+    --primary-med-or-secondary-high: var(--dt-muted);
+    --primary-high-or-secondary-low: color-mix(in srgb, var(--dt-muted) 50%, var(--dt-text));
+    --primary-600: var(--dt-muted);
+    --primary-700: var(--dt-muted);
+    --primary-800: var(--dt-muted-strong, var(--dt-muted));
+    --header_primary-medium: var(--dt-header-muted, var(--dt-muted));
+    --primary-high: var(--dt-muted-strong, var(--dt-muted));
+
+    --content-border-color: var(--dt-border);
+    --input-border-color: var(--dt-input-border, var(--dt-border));
+    --token-color-border-default: var(--dt-border);
+    --token-color-border-input: var(--dt-input-border, var(--dt-border));
+    --token-color-border-focused: var(--dt-ring, var(--dt-accent));
+
+    /* Without it the page for an address that is not there has no background at all. */
+    --d-content-background: var(--secondary);
+    --d-link-color: var(--dt-link);
+    --d-input-focused-color: var(--dt-ring, var(--dt-accent));
+    --d-hover: var(--dt-hover);
+    --d-selected: var(--dt-selected);
+    --d-selected-text-color: var(--dt-selected-text);
+
+    /* Icons in a button have the colour of its text. */
+    --d-button-default-icon-color: currentcolor;
+    --d-button-default-icon-color--hover: currentcolor;
+    --d-button-primary-icon-color: currentcolor;
+    --d-button-primary-icon-color--hover: currentcolor;
+    --d-button-danger-icon-color: currentcolor;
+    --d-button-danger-icon-color--hover: currentcolor;
+    --d-button-default-bg-color: var(--dt-button, var(--dt-hover));
+    --d-button-default-bg-color--hover: var(--dt-button-hover, var(--dt-selected));
+    --d-button-default-text-color: var(--dt-text);
+    --d-button-default-text-color--hover: var(--dt-text);
+    --d-button-primary-bg-color: var(--dt-accent);
+    --d-button-primary-text-color: var(--dt-on-accent);
+    --d-button-primary-text-color--hover: var(--dt-on-accent);
+    --d-button-flat-text-color: var(--dt-link);
+    --d-button-flat-icon-color: var(--dt-muted);
+
+    --d-nav-color: var(--dt-nav, var(--dt-muted));
+    --d-nav-color--hover: var(--dt-nav-active, var(--dt-text));
+    --d-nav-color--active: var(--dt-nav-active, var(--dt-text));
+    --d-nav-bg-color--hover: var(--dt-nav-hover-background, transparent);
+    --d-nav-bg-color--active: var(--dt-nav-active-background, transparent);
+
+    --d-sidebar-background: var(--dt-sidebar);
+    --d-sidebar-border-color: var(--dt-border);
+    --d-sidebar-link-color: var(--dt-sidebar-text, var(--dt-text));
+    --d-sidebar-highlight-background: var(--dt-hover);
+    --d-sidebar-highlight-color: var(--dt-text);
+    --d-sidebar-active-background: var(--dt-selected);
+    --d-sidebar-active-color: var(--dt-selected-text);
+    --d-sidebar-active-font-weight: 500;
+
+    --shadow-header: var(--dt-header-shadow, 0 1px 0 0 var(--dt-border));
+    --shadow-dropdown: var(--dt-shadow);
+    --shadow-menu-panel: var(--dt-shadow);
+    --shadow-card: var(--dt-shadow);
+    --shadow-modal: var(--dt-shadow);
+}

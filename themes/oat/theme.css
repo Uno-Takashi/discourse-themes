@@ -1,0 +1,29 @@
+:root {
+    --dt-page: var(--lib-background);
+    --dt-text: var(--lib-foreground);
+    --dt-muted: var(--lib-muted-foreground);
+    --dt-border: var(--lib-border);
+    --dt-input-border: var(--lib-input);
+    --dt-ring: var(--lib-ring);
+    --dt-accent: var(--lib-primary);
+    --dt-on-accent: var(--lib-primary-foreground);
+    --dt-link: var(--lib-primary);
+    --dt-hover: var(--lib-faint);
+    --dt-selected: var(--lib-accent);
+    --dt-selected-text: var(--lib-foreground);
+    --dt-danger: var(--lib-danger);
+    --dt-success: var(--lib-success);
+    --dt-warning: var(--lib-warning);
+    --dt-header: var(--lib-background);
+    --dt-header-text: var(--lib-foreground);
+    --dt-sidebar: var(--lib-faint);
+    --dt-radius: var(--lib-radius-medium);
+    --dt-radius-large: var(--lib-radius-large);
+    --dt-shadow: var(--lib-shadow-medium);
+    --dt-font: var(--lib-font-sans);
+    --dt-font-mono: var(--lib-font-mono);
+    --dt-nav-active-background: var(--lib-muted);
+}
+.cooked a {
+    text-decoration: underline;
+}

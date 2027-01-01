@@ -1,0 +1,31 @@
+:root {
+    --dt-page: var(--lib-tblr-bg-surface);
+    --dt-text: var(--lib-tblr-body-color);
+    --dt-muted: var(--lib-tblr-secondary-color);
+    --dt-border: var(--lib-tblr-border-color);
+    --dt-accent: var(--lib-tblr-primary);
+    --dt-on-accent: var(--lib-tblr-primary-fg);
+    --dt-link: var(--lib-tblr-link-color);
+    --dt-hover: var(--lib-tblr-bg-surface-secondary);
+    --dt-selected: var(--lib-tblr-primary-lt);
+    --dt-selected-text: var(--lib-tblr-link-color);
+    --dt-danger: var(--lib-tblr-danger);
+    --dt-success: var(--lib-tblr-success);
+    --dt-warning: var(--lib-tblr-warning);
+    --dt-header: var(--lib-tblr-bg-surface);
+    --dt-header-text: var(--lib-tblr-body-color);
+    --dt-sidebar: var(--lib-tblr-body-bg);
+    --dt-radius: var(--lib-tblr-border-radius);
+    --dt-radius-large: var(--lib-tblr-border-radius-lg);
+    --dt-shadow: var(--lib-tblr-box-shadow);
+    --dt-font: var(--lib-tblr-font-sans-serif);
+    --dt-font-mono: var(--lib-tblr-font-monospace);
+    --dt-nav-line: var(--lib-tblr-primary);
+}
+
+@dark {
+    :root {
+        /* Tabler's red is the same in both schemes; as text on a dark page it has 3.1:1. */
+        --dt-danger: color-mix(in oklab, var(--lib-tblr-danger) 65%, var(--lib-tblr-body-color));
+    }
+}

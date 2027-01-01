@@ -1,0 +1,9 @@
+/* What Discourse gives its parts and a library does not expect. Every rule of the library wins over these. */
+
+.btn {
+    background-image: none;
+}
+
+.form-kit__control-input {
+    height: auto;
+}

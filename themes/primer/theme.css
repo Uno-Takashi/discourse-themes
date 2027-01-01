@@ -1,0 +1,34 @@
+:root {
+    --dt-page: var(--lib-bgColor-default);
+    --dt-text: var(--lib-fgColor-default);
+    --dt-muted: var(--lib-fgColor-muted);
+    --dt-border: var(--lib-borderColor-default);
+    --dt-accent: var(--lib-button-primary-bgColor-rest);
+    --dt-on-accent: #fff;
+    --dt-link: var(--lib-fgColor-accent);
+    --dt-hover: var(--lib-bgColor-muted);
+    --dt-selected: var(--lib-bgColor-neutral-muted);
+    --dt-selected-text: var(--lib-fgColor-default);
+    --dt-danger: var(--lib-fgColor-danger);
+    --dt-success: var(--lib-fgColor-success);
+    --dt-warning: var(--lib-fgColor-attention);
+    --dt-header: var(--lib-bgColor-muted);
+    --dt-header-text: var(--lib-fgColor-default);
+    --dt-sidebar: var(--lib-bgColor-default);
+    --dt-radius: 6px;
+    --dt-radius-large: 12px;
+    --dt-shadow: 0 8px 24px rgb(1 4 9 / 0.2);
+    --dt-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --dt-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --dt-nav: var(--lib-fgColor-default);
+    --dt-nav-line: #fd8c73;
+}
+/* The line under GitHub's chosen tab, and its weight. */
+.nav-pills > li > a.active {
+    font-weight: 600;
+}
+
+/* Before 2027.1 Discourse lays white numbers on a pale blue (2.2:1). */
+.topic-list-item .badge-notification.unread-posts {
+    background: var(--dt-link);
+}

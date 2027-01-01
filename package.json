@@ -1,0 +1,52 @@
+{
+    "name": "discourse-themes",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Discourse themes made from the CSS of component libraries",
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "typecheck": "tsc",
+        "lint": "oxlint",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check",
+        "test": "vitest run",
+        "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build",
+        "discourse:up": "node scripts/build.mjs && scripts/discourse.sh up && scripts/discourse.sh load",
+        "discourse:push": "node scripts/build.mjs && scripts/discourse.sh load",
+        "discourse:down": "scripts/discourse.sh down",
+        "test:e2e": "playwright test",
+        "notices": "node scripts/notices.mjs",
+        "palettes": "node scripts/palettes.ts",
+        "screenshots": "node scripts/screenshots.ts"
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
+        "@knadh/oat": "1.1.1",
+        "@playwright/test": "1.66.1",
+        "@primer/css": "22.3.5",
+        "@primer/primitives": "^11.10.1",
+        "@tabler/core": "1.8.8",
+        "@tailwindcss/node": "^4.3.5",
+        "@types/node": "^26.6.12",
+        "basecoat-css": "1.5.2",
+        "beercss": "5.0.4",
+        "bootstrap": "5.3.9",
+        "bulma": "1.0.4",
+        "daisyui": "5.8.3",
+        "esbuild": "^0.28.2",
+        "lightningcss": "^1.33.0",
+        "oxfmt": "^0.85.0",
+        "oxlint": "^1.100.0",
+        "postcss": "^8.5.35",
+        "postcss-selector-parser": "^7.2.1",
+        "tailwindcss": "^4.3.5",
+        "typescript": "^7.1.2",
+        "vitest": "^5.1.2"
+    },
+    "engines": {
+        "node": ">=22.18"
+    },
+    "packageManager": "pnpm@12.31.0"
+}

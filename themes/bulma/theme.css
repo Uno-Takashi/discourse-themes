@@ -1,0 +1,26 @@
+:root {
+    --dt-page: var(--lib-bulma-scheme-main);
+    --dt-text: var(--lib-bulma-text);
+    --dt-muted: color-mix(in srgb, var(--lib-bulma-text-weak) 50%, var(--lib-bulma-text-strong));
+    --dt-border: var(--lib-bulma-border);
+    --dt-accent: var(--lib-bulma-primary);
+    --dt-on-accent: var(--lib-bulma-primary-invert);
+    --dt-link: var(--lib-bulma-link-text);
+    --dt-hover: var(--lib-bulma-scheme-main-ter);
+    --dt-selected: color-mix(in srgb, var(--lib-bulma-link) 15%, var(--lib-bulma-scheme-main));
+    --dt-selected-text: var(--lib-bulma-link-text);
+    --dt-danger: var(--lib-bulma-danger-on-scheme);
+    --dt-success: var(--lib-bulma-success-on-scheme);
+    --dt-warning: var(--lib-bulma-warning-on-scheme);
+    --dt-header: var(--lib-bulma-scheme-main);
+    --dt-header-text: var(--lib-bulma-text-strong);
+    --dt-sidebar: var(--lib-bulma-scheme-main-bis);
+    --dt-radius: var(--lib-bulma-radius);
+    --dt-radius-large: var(--lib-bulma-radius-large);
+    --dt-shadow: var(--lib-bulma-shadow);
+    --dt-font: var(--lib-bulma-family-primary);
+    --dt-font-mono: var(--lib-bulma-family-code);
+    --dt-nav: var(--lib-bulma-text);
+    --dt-nav-active: var(--lib-bulma-link-text);
+    --dt-nav-line: var(--lib-bulma-link-text);
+}

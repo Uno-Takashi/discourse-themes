@@ -1,0 +1,45 @@
+/** Writes THIRD_PARTY_NOTICES.md from the licence files of the libraries: node scripts/notices.mjs */
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { root, versionOf } from "./library.mjs";
+
+const tabler = `MIT License
+
+Copyright (c) 2018-2026 The Tabler Authors
+
+`;
+const parts = {
+    "basecoat-css": "basecoat",
+    beercss: "beercss",
+    bootstrap: "bootstrap and, as part of Tabler, tabler",
+    bulma: "bulma",
+    daisyui: "daisyui",
+    "@knadh/oat": "oat",
+    "@primer/css": "primer",
+    "@primer/primitives": "primer",
+    "@tabler/core": "tabler",
+    tailwindcss: "basecoat and daisyui"
+};
+
+const modules = join(root, "node_modules");
+const terms = readFileSync(join(modules, "bootstrap/LICENSE"), "utf8");
+const text = Object.entries(parts).map(([name, file]) => {
+    const folder = join(modules, name);
+    const licence = readdirSync(folder).find(entry => /^licen[cs]e/i.test(entry));
+    // Tabler's package has no licence file; its repository has this one.
+    const words =
+        licence && existsSync(join(folder, licence))
+            ? readFileSync(join(folder, licence), "utf8")
+            : tabler + terms.slice(terms.indexOf("Permission is hereby granted"));
+    return `## ${name} ${versionOf(name)}\n\nParts of it are in the theme ${file}.\n\n\`\`\`text\n${words.trim()}\n\`\`\`\n`;
+});
+
+writeFileSync(
+    join(root, "THIRD_PARTY_NOTICES.md"),
+    `# Third-party notices
+
+The themes contain code of these projects. Written by scripts/notices.mjs.
+
+${text.join("\n")}
+`
+);

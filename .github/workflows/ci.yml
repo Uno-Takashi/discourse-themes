@@ -1,0 +1,111 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+    # publish.yml runs these checks on the tag.
+    workflow_call:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+env:
+    # Dependabot does not see this version; keep it equal to "packageManager" in package.json.
+    PNPM_VERSION: 12.31.0
+
+jobs:
+    checks:
+        name: Types, lint, format, unit tests and build
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: lts/*
+            - run: npm install --global "pnpm@$PNPM_VERSION"
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm typecheck
+            - run: pnpm lint
+            - run: pnpm format:check
+            # The palettes are read in a browser.
+            - run: pnpm exec playwright install --with-deps --only-shell chromium
+            - run: pnpm test
+            - run: pnpm build
+            - name: The licences belong to the versions in use
+              run: node scripts/notices.mjs && git diff --exit-code -- THIRD_PARTY_NOTICES.md
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: themes
+                  path: dist
+                  if-no-files-found: error
+
+    secrets:
+        name: Secrets
+        runs-on: ubuntu-latest
+        env:
+            # Dependabot does not see this version.
+            GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0
+            - name: No keys or tokens in the history
+              run: |
+                  docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" "$GITLEAKS" \
+                    git /repo --config /repo/.gitleaks.toml --log-opts=HEAD --redact --verbose --no-banner
+
+    browser:
+        name: Discourse ${{ matrix.discourse }}, ${{ matrix.browser }} ${{ matrix.part }}/4
+        needs: checks
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                browser: [chromium, firefox, webkit]
+                part: [1, 2, 3, 4]
+                discourse: ["2027.1.0-latest"]
+                include:
+                    # The oldest version the themes are for, which has long support.
+                    - { browser: chromium, part: 1, discourse: "2026.7.8" }
+                    - { browser: chromium, part: 2, discourse: "2026.7.8" }
+                    - { browser: chromium, part: 3, discourse: "2026.7.8" }
+                    - { browser: chromium, part: 4, discourse: "2026.7.8" }
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: lts/*
+            - run: npm install --global "pnpm@$PNPM_VERSION"
+            - run: pnpm install --frozen-lockfile
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: themes
+                  path: dist
+            # Playwright's image has the browsers and their libraries.
+            - name: Compare the parts with the libraries, and check the pages
+              env:
+                  BROWSER: ${{ matrix.browser }}
+                  PART: ${{ matrix.part }}
+                  DISCOURSE_VERSION: ${{ matrix.discourse }}
+              run: |
+                  scripts/discourse.sh up
+                  scripts/discourse.sh load
+                  scripts/in-container.sh --shard="$PART/4"
+            - if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: traces-${{ matrix.discourse }}-${{ matrix.browser }}-${{ matrix.part }}
+                  path: artifacts/tests
+                  if-no-files-found: ignore
+                  retention-days: 7

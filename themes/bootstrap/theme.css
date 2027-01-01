@@ -1,0 +1,43 @@
+:root {
+    --dt-page: var(--lib-bs-body-bg);
+    --dt-text: var(--lib-bs-body-color);
+    --dt-muted: var(--lib-bs-secondary-color);
+    --dt-border: var(--lib-bs-border-color);
+    --dt-ring: #86b7fe;
+    --dt-accent: var(--lib-bs-primary);
+    --dt-on-accent: #fff;
+    --dt-link: var(--lib-bs-link-color);
+    --dt-hover: var(--lib-bs-tertiary-bg);
+    --dt-selected: var(--lib-bs-primary-bg-subtle);
+    --dt-selected-text: var(--lib-bs-primary-text-emphasis);
+    --dt-danger: var(--lib-bs-form-invalid-color);
+    --dt-success: var(--lib-bs-form-valid-color);
+    --dt-warning: var(--lib-bs-warning);
+    --dt-header: var(--lib-bs-tertiary-bg);
+    --dt-header-text: var(--lib-bs-emphasis-color);
+    --dt-sidebar: var(--lib-bs-body-bg);
+    --dt-radius: var(--lib-bs-border-radius);
+    --dt-radius-large: var(--lib-bs-border-radius-lg);
+    --dt-shadow: var(--lib-bs-box-shadow);
+    --dt-font: var(--lib-bs-font-sans-serif);
+    --dt-font-mono: var(--lib-bs-font-monospace);
+    --dt-nav: var(--lib-bs-link-color);
+    --dt-nav-active: #fff;
+    --dt-nav-active-background: var(--lib-bs-primary);
+}
+/* A tab that is not chosen keeps its colour under the mouse. */
+.nav-pills > li > a:not(.active):hover {
+    color: var(--lib-bs-link-hover-color);
+}
+
+/* Bootstrap's badge is white on a colour of one's choice; this is its `text-bg-primary`. */
+.topic-list-item .badge-notification.unread-posts {
+    background: var(--lib-bs-primary);
+}
+
+@dark {
+    /* Bootstrap leaves its outline buttons as they are in the dark scheme; on its dark body they are too faint to read. */
+    .btn-default:not(.btn-flat, .btn-transparent, .btn-link, .no-text, :hover, :active) {
+        --lib-bs-btn-color: var(--lib-bs-body-color);
+    }
+}

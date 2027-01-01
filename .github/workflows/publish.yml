@@ -1,0 +1,48 @@
+name: Publish
+
+# Push a tag such as v1.0.0 (equal to "version" in package.json, with its section in CHANGELOG.md). Discourse installs a theme
+# from the top folder of a Git branch and looks there for updates, so each theme gets a branch of its own.
+on:
+    push:
+        tags: ["v*"]
+
+permissions: {}
+
+jobs:
+    ci:
+        name: CI
+        permissions:
+            contents: read
+        uses: ./.github/workflows/ci.yml
+
+    publish:
+        name: Publish
+        needs: ci
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write # push the branches, create the release
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: themes
+                  path: dist
+            - name: The tag is the version in package.json
+              run: test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
+            - name: Release notes from CHANGELOG.md
+              run: |
+                  awk -v v="${GITHUB_REF_NAME#v}" 'index($0, "## [" v "]") == 1 {found=1; next} found && /^## /{exit} found' \
+                      CHANGELOG.md > notes.md
+                  grep -q '[^[:space:]]' notes.md
+            - name: One branch and one archive for every theme
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  scripts/branches.sh release
+                  git push origin $(for theme in themes/*/; do echo "theme/$(basename "$theme")"; done)
+            - name: Publish the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh release create "$GITHUB_REF_NAME" release/* --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

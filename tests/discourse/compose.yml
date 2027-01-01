@@ -1,0 +1,44 @@
+# A Discourse for the tests, on this machine only. Everything in it is test data and goes with the containers.
+name: discourse-themes-${E2E_PORT:-18300}
+
+services:
+    postgres:
+        image: pgvector/pgvector:pg18
+        environment:
+            POSTGRES_USER: discourse
+            POSTGRES_PASSWORD: discourse
+            POSTGRES_DB: discourse
+        tmpfs: /var/lib/postgresql
+        command: postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+        healthcheck:
+            test: pg_isready -U discourse -h 127.0.0.1
+            interval: 2s
+            retries: 60
+    redis:
+        image: redis:8.12
+        command: redis-server --save "" --appendonly no
+        tmpfs: /data
+    discourse:
+        image: discourse/discourse:${DISCOURSE_VERSION:-2027.1.0-latest}
+        depends_on:
+            postgres: { condition: service_healthy }
+            redis: { condition: service_started }
+        ports: ["127.0.0.1:${E2E_PORT:-18300}:80"]
+        volumes:
+            - ../../dist:/themes:ro
+            - .:/setup:ro
+            - ./no-limit.conf:/etc/nginx/conf.d/outlets/discourse/30-ratelimited.conf:ro
+        environment:
+            DISCOURSE_HOSTNAME: localhost
+            DISCOURSE_PORT: ${E2E_PORT:-18300}
+            DISCOURSE_FORCE_HTTPS: "false"
+            DISCOURSE_DB_HOST: postgres
+            DISCOURSE_DB_USERNAME: discourse
+            DISCOURSE_DB_PASSWORD: discourse
+            DISCOURSE_DB_NAME: discourse
+            DISCOURSE_REDIS_HOST: redis
+            DISCOURSE_DEVELOPER_EMAILS: admin@example.com
+            DISCOURSE_SMTP_ADDRESS: localhost
+            DISCOURSE_MAX_REQS_PER_IP_MODE: none
+            DISCOURSE_MAX_REQS_RATE_LIMIT_ON_PRIVATE: "false"
+            UNICORN_WORKERS: 8

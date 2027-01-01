@@ -1,0 +1,46 @@
+:root {
+    --dt-page: var(--lib-surface);
+    --dt-text: var(--lib-on-surface);
+    --dt-muted: var(--lib-on-surface-variant);
+    --dt-border: var(--lib-outline-variant);
+    --dt-input-border: var(--lib-outline);
+    --dt-accent: var(--lib-primary);
+    --dt-on-accent: var(--lib-on-primary);
+    --dt-link: var(--lib-primary);
+    --dt-hover: var(--lib-surface-container);
+    --dt-selected: var(--lib-secondary-container);
+    --dt-selected-text: var(--lib-on-secondary-container);
+    --dt-danger: var(--lib-error);
+    --dt-success: var(--lib-primary);
+    --dt-warning: var(--lib-tertiary);
+    --dt-header: var(--lib-surface-container);
+    --dt-header-text: var(--lib-on-surface);
+    --dt-header-shadow: none;
+    --dt-sidebar: var(--lib-surface-container-low);
+    --dt-radius: 0.25rem;
+    --dt-radius-large: 1.75rem;
+    --dt-shadow: var(--lib-elevate2);
+    --dt-font: var(--lib-font);
+    --dt-font-mono: ui-monospace, monospace;
+    --dt-nav-active-background: var(--lib-secondary-container);
+    --dt-nav-active: var(--lib-on-secondary-container);
+}
+/* Material Design's marks of a place in a list are pills. */
+.nav-pills > li > a,
+.sidebar-section-link {
+    border-radius: 2rem;
+}
+/* Material Design's badge, in Beer CSS's colours for it; there it hangs over the corner of an icon. */
+.badge-notification:not(.new-topic, .d-header *) {
+    background: var(--lib-error);
+    color: var(--lib-on-error);
+}
+/* Discourse's orange for names in code is a hair too faint on a page that is not white (4.4:1). */
+:root {
+    --hljs-title: #a84e00;
+}
+@dark {
+    :root {
+        --hljs-title: #f08d49;
+    }
+}
