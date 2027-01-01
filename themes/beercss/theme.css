@@ -35,6 +35,11 @@
     background: var(--lib-error);
     color: var(--lib-on-error);
 }
+/* The other half of a button with a menu, to go with the pill. */
+.d-combo-button.--has-menu .d-combo-button-menu {
+    border-start-end-radius: 1.25rem;
+    border-end-end-radius: 1.25rem;
+}
 /* Discourse's orange for names in code is a hair too faint on a page that is not white (4.4:1). */
 :root {
     --hljs-title: #a84e00;

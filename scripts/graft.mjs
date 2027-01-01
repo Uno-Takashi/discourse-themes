@@ -254,12 +254,14 @@ const keys = list => new Set(list.map(text => keyOf(parser().astSync(text).first
 /**
  * @param {string} css The library's stylesheet.
  * @param {{ map: Record<string, string | string[]>, dark?: string[], light?: string[],
- *   skip?: RegExp, firm?: { elements: string[], properties: RegExp } }} options `map`: a class, element or attribute of the library -> what it is in Discourse. `dark` and
- *   `light`: how the library writes its schemes. `skip`: selectors that are left out although the map has them.
- *   `firm`: elements for which Discourse itself writes `!important`, and for what.
+ *   skip?: RegExp, firm?: { elements: string[], properties: RegExp }, outer?: { elements?: string[], properties: RegExp }[] }}
+ *   options `map`: a class, element or attribute of the library -> what it is in Discourse. `dark` and `light`: how the
+ *   library writes its schemes. `skip`: selectors that are left out although the map has them. `firm`: elements for which
+ *   Discourse itself writes `!important`, and for what. `outer`: properties that say where an element lies and not how it
+ *   looks; they stay Discourse's, for the `elements` or for all.
  * @returns {{ css: string, unused: string[] }} `unused`: entries of the map that no rule asked for.
  */
-export function graft(css, { map: entries, dark = [], light = [], skip, firm }) {
+export function graft(css, { map: entries, dark = [], light = [], skip, firm, outer = [] }) {
     const flat = transform({
         filename: "library.css",
         code: Buffer.from(css),
@@ -301,12 +303,37 @@ export function graft(css, { map: entries, dark = [], light = [], skip, firm }) 
         else rule.selectors = [...new Set(selectors.flatMap(finish))];
     });
 
+    for (const part of outer) leaveOut(root, part);
+    root.walkRules(rule => void (rule.nodes.length === 0 && rule.remove()));
     removeEmpty(root);
     if (firm) insist(root, firm);
 
     prefix(root);
 
     return { css: root.toString(), unused: [...map.keys()].filter(key => !seen.has(key)) };
+}
+
+const MARKS = ':where([type="checkbox"], [type="radio"])';
+
+/** Takes `properties` away from the elements themselves; their pseudo-elements are drawn by the library and keep them. */
+function leaveOut(root, { elements, properties }) {
+    const isMeant = selector =>
+        !/::|:(before|after)\b/.test(selector) &&
+        (elements === undefined || elements.some(element => selector.includes(element)));
+    const rules = [];
+    root.walkRules(rule => void rules.push(rule));
+    for (const rule of rules) {
+        if (rule.parent.type === "atrule" && rule.parent.name.endsWith("keyframes")) continue;
+        if (!rule.selectors.some(isMeant)) continue;
+        // `input` of a library is a field and a check mark in one; the mark keeps its size.
+        const others = rule.selectors.flatMap(selector => {
+            if (!isMeant(selector)) return [selector];
+            return elements && /type="(checkbox|radio)"/.test(selector) ? [selector + MARKS] : [];
+        });
+        const twin = newRule({ selectors: others });
+        rule.walkDecls(properties, declaration => void twin.append(declaration.remove()));
+        if (others.length > 0 && twin.nodes?.length > 0) rule.after(twin);
+    }
 }
 
 /** Answers Discourse's `!important` with one, in a rule of its own: the other selectors of the rule do not need it. */

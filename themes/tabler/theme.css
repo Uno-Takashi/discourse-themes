@@ -8,7 +8,8 @@
     --dt-link: var(--lib-tblr-link-color);
     --dt-hover: var(--lib-tblr-bg-surface-secondary);
     --dt-selected: var(--lib-tblr-primary-lt);
-    --dt-selected-text: var(--lib-tblr-link-color);
+    /* Tabler's blue on a tenth of it has 4.4:1. */
+    --dt-selected-text: color-mix(in oklab, var(--lib-tblr-link-color) 85%, var(--lib-tblr-body-color));
     --dt-danger: var(--lib-tblr-danger);
     --dt-success: var(--lib-tblr-success);
     --dt-warning: var(--lib-tblr-warning);
@@ -25,7 +26,8 @@
 
 @dark {
     :root {
-        /* Tabler's red is the same in both schemes; as text on a dark page it has 3.1:1. */
+        /* Tabler's red and green are the same in both schemes; as text on a dark page they have 3.1:1. */
         --dt-danger: color-mix(in oklab, var(--lib-tblr-danger) 65%, var(--lib-tblr-body-color));
+        --dt-success: color-mix(in oklab, var(--lib-tblr-success) 65%, var(--lib-tblr-body-color));
     }
 }

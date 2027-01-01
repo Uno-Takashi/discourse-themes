@@ -30,6 +30,7 @@ export const cases: PageCase[] = [
     { name: "latest", path: "/latest", as: "alice", ready: ".topic-list-item", isShown: true },
     { name: "latest-anonymous", path: "/latest", ready: ".topic-list-item" },
     { name: "categories", path: "/categories", as: "alice", ready: ".category-list, .category-boxes" },
+    { name: "category", path: "/c/support", as: "alice", ready: ".category-drop.has-selection" },
     { name: "topic", path: topic, as: "alice", ready: ".topic-post .cooked table", isShown: true },
     { name: "login", path: "/login", ready: "#login-account-name", isShown: true },
     { name: "signup", path: "/signup", ready: ".signup-fullpage" },
@@ -79,6 +80,35 @@ export const cases: PageCase[] = [
         }
     },
     {
+        name: "share",
+        path: topic,
+        as: "alice",
+        ready: ".topic-post .cooked table",
+        act: async page => {
+            await page.locator("#topic-footer-buttons .share-and-invite").click();
+            await page.locator(".d-modal input.invite-link").first().waitFor();
+        }
+    },
+    {
+        name: "sidebar-edit",
+        path: "/latest",
+        as: "alice",
+        ready: ".topic-list-item",
+        act: async page => {
+            const section = page.locator('.sidebar-section[data-section-name="categories"]');
+            if (!(await section.isVisible())) await page.locator("#toggle-hamburger-menu").click();
+            await section.locator(".sidebar-section-header-wrapper").hover();
+            await section.locator(".sidebar-section-header-button").click();
+            await page.locator(".sidebar__edit-navigation-menu__filter-input-field").waitFor();
+        }
+    },
+    {
+        name: "notifications",
+        path: "/u/alice/preferences/notifications",
+        as: "alice",
+        ready: ".user-preferences .control-group"
+    },
+    {
         name: "not-found",
         path: "/t/there-is-no-such-topic/99999",
         as: "alice",
@@ -97,6 +127,13 @@ export const cases: PageCase[] = [
         ready: ".styleguide-section input",
         isWide: true
     },
+    {
+        name: "settings",
+        path: "/admin/site_settings/category/required",
+        as: "admin",
+        ready: ".setting input[type=text]"
+    },
+    { name: "user", path: "/admin/users/list/active", as: "admin", ready: ".admin-users-list, .users-list" },
     { name: "admin", path: "/admin", as: "admin", ready: ".admin-contents, .admin-main-nav" }
 ];
 

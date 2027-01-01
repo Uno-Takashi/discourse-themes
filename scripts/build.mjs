@@ -15,7 +15,7 @@ import {
     writeFileSync
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { firm } from "./elements.mjs";
+import { firm, input, outer, select } from "./elements.mjs";
 import { divide, graft, own, prune } from "./graft.mjs";
 import { root, versionOf } from "./library.mjs";
 
@@ -25,16 +25,28 @@ const read = path => readFileSync(join(root, path), "utf8");
 /** The oldest Discourse the tests run with. */
 const minimum = "2026.7.0";
 
+/** Discourse gives some fields a height that fits its own padding. Where the padding is the library's, it has to go. */
+const heights = map => {
+    const taken = new Set(Object.values(map).flat());
+    return [
+        [input, ".form-kit__control-input"],
+        [select, "select"]
+    ]
+        .filter(([field]) => taken.has(field))
+        .map(([, selector]) => `${selector} { height: auto; }`)
+        .join("\n");
+};
+
 /** The stylesheets of a theme. `palette` is left out where it is to be made (scripts/palettes.ts). */
 export async function stylesheets(name) {
     const { default: theme } = await import(`../themes/${name}/theme.mjs`);
-    const { css, unused } = graft(await theme.library(), { ...theme, firm });
+    const { css, unused } = graft(await theme.library(), { ...theme, firm, outer });
     if (unused.length > 0) throw new Error(`${name}: the library has no rule for ${unused.join(", ")}`);
 
     const whole = prune(
         [
             own(read("src/tokens.css")),
-            own(read("src/reset.css"), { weightless: true }),
+            own(read("src/reset.css") + heights(theme.map), { weightless: true }),
             css,
             own(read("src/finish.css")),
             own(read(`themes/${name}/theme.css`))

@@ -23,6 +23,21 @@ describe("graft", () => {
         );
     });
 
+    it("leaves to Discourse where a part lies, but not what the library draws in it", () => {
+        const outer = [{ properties: /^margin/ }, { elements: ["textarea"], properties: /^width$/ }];
+        expect(run(".btn, .field { width: 1px; margin: 2px; color: red }", { outer })).toBe(
+            ":not(#_).d-btn, :not(#_):where(.d-field, textarea):not(._) { color: red; } " +
+                ":not(#_).d-btn { width: 1px; }"
+        );
+        const fields = { map: { input: ["textarea", 'input[type="checkbox"]'] }, outer };
+        expect(run("input { width: 1px }", fields)).toContain(
+            ':where([type="checkbox"], [type="radio"]) { width: 1px }'
+        );
+        expect(run(".btn { margin: 2px } .btn::before { margin: 3px }", { outer })).toBe(
+            ":not(#_).d-btn:before { margin: 3px; }"
+        );
+    });
+
     it("keeps states, pseudo-elements and combinators", () => {
         expect(run(".btn:hover:not(:disabled)::before { color: red }")).toContain(
             ":not(#_).d-btn:hover:not(:disabled):before"

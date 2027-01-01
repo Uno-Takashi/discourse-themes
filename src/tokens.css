@@ -86,6 +86,7 @@
     --d-nav-bg-color--active: var(--dt-nav-active-background, transparent);
 
     --d-sidebar-background: var(--dt-sidebar);
+    --d-sidebar-footer-fade: var(--dt-sidebar);
     --d-sidebar-border-color: var(--dt-border);
     --d-sidebar-link-color: var(--dt-sidebar-text, var(--dt-text));
     --d-sidebar-highlight-background: var(--dt-hover);

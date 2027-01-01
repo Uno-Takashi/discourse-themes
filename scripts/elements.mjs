@@ -15,15 +15,20 @@ export const button = `:is(.btn-primary, .btn-danger, .btn-default:not(.btn-succ
 
 const typed =
     '[type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]';
-/** Fields without a frame inside something that has one: search, tags, the title of the composer. */
+/** Fields that Discourse draws as a part of something: inside a frame (search, tags), or with an icon in them. */
 const framed =
-    ":not(#reply-title, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)";
+    ":not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)";
 export const input = `input:is(${typed})${framed}`;
 export const textarea = `textarea${framed}:not(.d-editor-input, .chat-composer__input)`;
 export const select = "select:not(.pika-select, .flatpickr-monthDropdown-months)";
 export const field = [input, textarea, select];
 /** What Discourse says with `!important` about its fields. */
 export const firm = { elements: field, properties: /^(padding|border(?!.*radius))/ };
+/** Where a part lies is up to the page: the space around it, and how wide a field is. */
+export const outer = [
+    { properties: /^margin/ },
+    { elements: field, properties: /^((min|max)-)?(width|inline-size)$/ }
+];
 /** What a select is in most places: a button that opens a list. */
 export const chooser =
     ".select-kit:is(.combo-box, .multi-select) > .select-kit-header:not(.btn-flat, .btn-icon)";
@@ -31,7 +36,11 @@ export const chooser =
 export const checkbox = 'input[type="checkbox"]:not(.d-toggle-switch__checkbox, .topic-list input)';
 export const radio = 'input[type="radio"]';
 export const checkInput = [checkbox, radio];
-export const label = [".form-kit__container-title", ".control-group > .control-label"];
+/** In the preferences the same class is a heading over several fields. */
+export const label = [
+    ".form-kit__container-title",
+    ".control-group > .control-label:not(.user-preferences *)"
+];
 
 export const alert = [".alert", ".form-kit__alert"];
 export const info = [".alert.alert-info", ".form-kit__alert.alert-info"];

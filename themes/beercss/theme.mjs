@@ -9,7 +9,8 @@ export default {
     light: ["body", ".light"],
     dark: [".dark"],
     map: {
-        "*": dc.all,
+        // Beer CSS draws fields only inside of its `.field`, which Discourse does not have.
+        "*": [dc.button, ...dc.alert, dc.tag],
         button: dc.button,
         ".button": dc.button,
         ".border": [dc.secondary, dc.tag],
