@@ -1,10 +1,5 @@
 /* Layout that all themes share. */
 
-/* A library leaves the space between its parts to the page. */
-.alert {
-    margin-block-end: 1rem;
-}
-
 /* On these pages the label lies inside of the field and moves onto its frame: the sizes have to be Discourse's. */
 :is(.login-fullpage, .signup-fullpage, .invites-show, .password-reset-page)
     .input-group
@@ -13,7 +8,6 @@
     z-index: auto;
     width: 100%;
     height: auto;
-    margin-block-start: 0;
     padding: 0.75em 0.77em !important;
     font-size: inherit;
     line-height: normal;
@@ -45,6 +39,29 @@ nav.post-controls .fade-out {
 /* Discourse draws the line under the chosen tab in the colour of its text. */
 .nav-pills > li > a.active::after {
     background-color: var(--dt-nav-line, transparent);
+}
+
+/* Discourse takes the text of the chosen tab for this frame, which is white where a library fills the tab. */
+:is(.category-drop, .tag-drop).has-selection .select-kit-header {
+    border-color: var(--dt-link);
+}
+
+/* The sidebar's colour goes on to the edge of the window; Discourse leaves a strip there in the colour of the page. */
+.sidebar-wrapper {
+    box-shadow: 0 0 0 100vmax var(--d-sidebar-background);
+    clip-path: inset(0 0 0 -100vmax);
+}
+
+/* As a menu (on a phone, or folded away) it lies on a panel in the colour of the page. */
+.menu-panel {
+    --d-sidebar-background: var(--dt-page);
+    --d-sidebar-footer-fade: var(--dt-page);
+}
+
+/* A button with a second one for its menu: one shape. */
+.d-combo-button.--has-menu .d-combo-button-button {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
 }
 
 /* The button under them is as wide as the fields. */

@@ -1,7 +1,8 @@
 :root {
     --dt-page: var(--lib-background);
     --dt-text: var(--lib-foreground);
-    --dt-muted: var(--lib-muted-foreground);
+    /* Oat's own has 4.8:1 on white, and less than 4.5:1 on every tint. */
+    --dt-muted: color-mix(in oklab, var(--lib-muted-foreground) 80%, var(--lib-foreground));
     --dt-border: var(--lib-border);
     --dt-input-border: var(--lib-input);
     --dt-ring: var(--lib-ring);
@@ -23,6 +24,10 @@
     --dt-font: var(--lib-font-sans);
     --dt-font-mono: var(--lib-font-mono);
     --dt-nav-active-background: var(--lib-muted);
+}
+/* Oat's red on its own tint has 4.4:1. */
+.alert.alert-error {
+    color: color-mix(in oklab, var(--lib-danger) 90%, var(--lib-foreground));
 }
 .cooked a {
     text-decoration: underline;

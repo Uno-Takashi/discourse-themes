@@ -24,11 +24,6 @@
     --dt-font-mono: ui-monospace, monospace;
     --dt-nav-line: var(--lib-color-base-content);
 }
-/* daisyUI's fields are 20rem wide; Discourse gives the width to what is around them. */
-:is(.form-kit__control-input, .form-kit__control-textarea, .form-kit__control-select) {
-    width: 100%;
-}
-
 @dark {
     /* daisyUI writes on its main colour in a very light blue, a hair too faint (4.1:1). */
     :root {

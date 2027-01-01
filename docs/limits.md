@@ -30,6 +30,10 @@ differ:
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
 | All             | The fields of the login and sign-up pages keep Discourse's height: their label lies inside.                  |
 | All             | Links in messages have the colour of the message and are underlined.                                         |
+| All             | The space around a part, and how wide a field is, are Discourse's.                                           |
+| Basecoat, Oat   | Less important text is a little darker: theirs is too faint on a tint.                                       |
+| Oat             | The text of an error is a little darker; on its tint Oat's red has 4.4:1.                                    |
+| Tabler          | The text of a chosen row is a little darker; on its tint Tabler's blue has 4.4:1.                            |
 | Basecoat        | The red of the button for deleting is a little darker; on its tint Basecoat's has 4.0:1.                     |
 | Bootstrap       | The second button has the colour of text in the dark scheme; Bootstrap's is too dark to read there (3.3:1).  |
 | Bulma           | Less important text is darker than Bulma's "weak" text.                                                      |

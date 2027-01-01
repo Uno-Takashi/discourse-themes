@@ -1,7 +1,8 @@
 :root {
     --dt-page: var(--lib-background);
     --dt-text: var(--lib-foreground);
-    --dt-muted: var(--lib-muted-foreground);
+    /* Basecoat's own has 4.7:1 on white, and less than 4.5:1 on every tint. */
+    --dt-muted: color-mix(in oklab, var(--lib-muted-foreground) 80%, var(--lib-foreground));
     --dt-border: var(--lib-border);
     --dt-input-border: var(--lib-input);
     --dt-ring: var(--lib-ring);
@@ -27,6 +28,6 @@
 }
 
 /* Basecoat's red on a tenth of it has 4.0:1. */
-.btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .no-text) {
+.btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header) {
     color: color-mix(in oklab, var(--lib-destructive) 85%, var(--lib-foreground));
 }

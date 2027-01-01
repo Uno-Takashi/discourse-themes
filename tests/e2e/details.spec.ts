@@ -1,5 +1,5 @@
 /** What axe does not see: text of a single letter, and parts that do not line up. */
-import { expect } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { caseOf, open } from "../pages.ts";
 import { schemes, test, themes } from "./support.ts";
 
@@ -74,3 +74,129 @@ for (const theme of themes) {
             await expect.poll(covered).toBe("label");
         });
 }
+
+/** The left and right edge of each, measured at once: a dialog still grows while it opens. */
+const edgesOf = (page: Page, selectors: string[]) =>
+    page.evaluate(
+        all =>
+            all.map(selector => {
+                const node = [...document.querySelectorAll(selector)].find(
+                    each => each.getBoundingClientRect().width > 0
+                );
+                if (!node) throw new Error(`${selector} is not there`);
+                const { left, right } = node.getBoundingClientRect();
+                return { left, right };
+            }),
+        selectors
+    );
+
+/** What a library says about the place of its parts would break pages that are laid out for Discourse's. */
+for (const theme of themes)
+    test(`${theme} leaves the layout to Discourse`, async ({ browser, session }) => {
+        const shown = async (name: string, viewport = { width: 1280, height: 900 }) => {
+            const item = caseOf(name);
+            const context = await browser.newContext({
+                reducedMotion: "reduce",
+                viewport,
+                storageState: await session(item.as ?? "alice")
+            });
+            const page = await context.newPage();
+            await open(page, theme, item);
+            return page;
+        };
+        await test.step("a field leaves room for the button beside it", async () => {
+            const page = await shown("share");
+            const [field, button, dialog] = await edgesOf(page, [
+                ".d-modal input.invite-link",
+                ".d-modal .copy-button",
+                ".d-modal__container"
+            ]);
+            expect.soft(field?.right).toBeLessThanOrEqual(button?.left ?? 0);
+            expect.soft(button?.right).toBeLessThan(dialog?.right ?? 0);
+            await page.context().close();
+        });
+
+        await test.step("the icon in a field does not lie on its text", async () => {
+            const page = await shown("sidebar-edit");
+            const room = await page
+                .locator(".sidebar__edit-navigation-menu__filter-input-field")
+                .evaluate(node => {
+                    const icon = document.querySelector(".d-modal .d-icon-magnifying-glass");
+                    if (!icon) throw new Error("no icon");
+                    const text =
+                        node.getBoundingClientRect().left + parseFloat(getComputedStyle(node).paddingLeft);
+                    return text - icon.getBoundingClientRect().right;
+                });
+            expect.soft(room).toBeGreaterThanOrEqual(0);
+            await page.context().close();
+        });
+
+        await test.step("a field is high enough for its text", async () => {
+            const page = await shown("settings");
+            for (const field of ["select.form-kit__control-select", "input.form-kit__control-input"]) {
+                const room = await page
+                    .locator(field)
+                    .first()
+                    .evaluate(node => {
+                        const style = getComputedStyle(node);
+                        const inner =
+                            node.clientHeight -
+                            parseFloat(style.paddingTop) -
+                            parseFloat(style.paddingBottom);
+                        return { inner: inner / parseFloat(style.fontSize), height: node.clientHeight };
+                    });
+                expect.soft(room.inner, field).toBeGreaterThanOrEqual(1.1);
+                expect.soft(room.height, field).toBeGreaterThanOrEqual(26);
+            }
+            await page.context().close();
+        });
+
+        await test.step("buttons, and a check mark and its text, are apart", async () => {
+            const users = await shown("user");
+            const [invite, rest] = await edgesOf(users, [
+                ".admin-users__header-send-invites",
+                ".admin-users__header-export-users"
+            ]);
+            expect.soft((rest?.left ?? 0) - (invite?.right ?? 0)).toBeGreaterThanOrEqual(4);
+            await users.context().close();
+
+            const page = await shown("notifications");
+            const gap = await page
+                .locator(".user-preferences input[type=checkbox]")
+                .first()
+                .evaluate(node => {
+                    const range = document.createRange();
+                    range.selectNodeContents(node.closest("label") ?? node);
+                    range.setStartAfter(node);
+                    const words = [...range.getClientRects()].find(({ width }) => width > 8);
+                    return (words?.left ?? 0) - node.getBoundingClientRect().right;
+                });
+            expect.soft(gap).toBeGreaterThanOrEqual(2);
+            await page.context().close();
+        });
+
+        await test.step("a chosen category has a frame", async () => {
+            const page = await shown("category");
+            const [frame, behind] = await page
+                .locator(".category-drop.has-selection .select-kit-header")
+                .evaluate(node => [
+                    getComputedStyle(node).borderTopColor,
+                    getComputedStyle(document.documentElement).backgroundColor
+                ]);
+            expect.soft(frame).not.toBe(behind);
+            await page.context().close();
+        });
+
+        await test.step("the menu on a phone has one colour", async () => {
+            const page = await shown("latest", { width: 390, height: 740 });
+            await page.locator("#toggle-hamburger-menu").click();
+            const footer = page.locator(".menu-panel .sidebar-footer-wrapper");
+            await footer.waitFor();
+            const [below, panel] = await footer.evaluate(node => [
+                getComputedStyle(node).backgroundColor,
+                getComputedStyle(node.closest(".menu-panel") ?? node).backgroundColor
+            ]);
+            expect.soft(below).toBe(panel);
+            await page.context().close();
+        });
+    });
