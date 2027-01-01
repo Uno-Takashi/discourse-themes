@@ -41,6 +41,12 @@
     color: var(--secondary);
 }
 
+/* Discourse shows the place of the keyboard by a tint, which a chosen link has anyway and some libraries take away. */
+:is(.sidebar-section-link, .btn-flat, .alert a):focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: -2px;
+}
+
 /* The button beside the search field keeps the width of its text. */
 .search-bar .search-cta {
     flex-shrink: 0;

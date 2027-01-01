@@ -3,6 +3,23 @@ import { expect, type Page } from "@playwright/test";
 import { caseOf, open } from "../pages.ts";
 import { schemes, test, themes } from "./support.ts";
 
+/** The contrast of a node's text on colours that lie over each other, the lowest one first. */
+const contrastOn = (node: Element, behind: string[]) => {
+    const canvas = new OffscreenCanvas(1, 1).getContext("2d");
+    if (!canvas) throw new Error("no canvas");
+    const light = (color: string) => {
+        canvas.fillStyle = color;
+        canvas.fillRect(0, 0, 1, 1);
+        const [red = 0, green = 0, blue = 0] = [...canvas.getImageData(0, 0, 1, 1).data].map(part =>
+            part / 255 <= 0.04045 ? part / 255 / 12.92 : ((part / 255 + 0.055) / 1.055) ** 2.4
+        );
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    };
+    const below = behind.map(light).at(-1) ?? 0;
+    const text = light(getComputedStyle(node).color);
+    return (Math.max(below, text) + 0.05) / (Math.min(below, text) + 0.05);
+};
+
 for (const theme of themes) {
     test(`${theme} numbers of unread posts`, async ({ browser, session }) => {
         for (const colorScheme of schemes) {
@@ -13,31 +30,11 @@ for (const theme of themes) {
             });
             const page = await context.newPage();
             await open(page, theme, caseOf("latest"));
-            const contrast = await page
-                .locator(".topic-list .badge-notification:not(.new-topic)")
-                .first()
-                .evaluate(node => {
-                    const canvas = new OffscreenCanvas(1, 1).getContext("2d");
-                    if (!canvas) throw new Error("no canvas");
-                    // One colour over the other, as they lie on the page.
-                    const light = (color: string) => {
-                        canvas.fillStyle = color;
-                        canvas.fillRect(0, 0, 1, 1);
-                        const [red = 0, green = 0, blue = 0] = [...canvas.getImageData(0, 0, 1, 1).data].map(
-                            part =>
-                                part / 255 <= 0.04045
-                                    ? part / 255 / 12.92
-                                    : ((part / 255 + 0.055) / 1.055) ** 2.4
-                        );
-                        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-                    };
-                    light(getComputedStyle(document.documentElement).backgroundColor);
-                    const { backgroundColor, color } = getComputedStyle(node);
-                    const [dark = 0, bright = 0] = [light(backgroundColor), light(color)].toSorted(
-                        (one, other) => one - other
-                    );
-                    return (bright + 0.05) / (dark + 0.05);
-                });
+            const number = page.locator(".topic-list .badge-notification:not(.new-topic)").first();
+            const contrast = await number.evaluate(contrastOn, [
+                await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor),
+                await number.evaluate(node => getComputedStyle(node).backgroundColor)
+            ]);
             expect.soft(contrast, colorScheme).toBeGreaterThanOrEqual(4.5);
             await context.close();
         }
@@ -247,3 +244,64 @@ for (const theme of themes)
             await page.context().close();
         });
     });
+
+for (const theme of themes) {
+    test(`${theme} shows where the keyboard is`, async ({ browser, session }) => {
+        const context = await browser.newContext({
+            reducedMotion: "reduce",
+            storageState: await session("alice")
+        });
+        const page = await context.newPage();
+        await open(page, theme, caseOf("latest"));
+        // Without a key pressed before, a browser does not take the focus for the keyboard's.
+        await page.keyboard.press("Tab");
+        for (const selector of [".sidebar-section-link.active", ".btn-flat.no-text", ".alert a"]) {
+            const node = page.locator(selector).filter({ visible: true }).first();
+            // The notice of Discourse 2026.7 has no link.
+            if (selector === ".alert a" && !(await node.count())) continue;
+            await node.focus();
+            const outline = () =>
+                node.evaluate(each => {
+                    const { outlineStyle, outlineWidth } = getComputedStyle(each);
+                    return outlineStyle === "none" ? 0 : parseFloat(outlineWidth);
+                });
+            await expect.soft.poll(outline, { message: selector, timeout: 3000 }).toBeGreaterThanOrEqual(2);
+        }
+        await context.close();
+    });
+
+    test(`${theme} buttons can be read under the pointer`, async ({ browser, session }) => {
+        const item = caseOf("buttons");
+        const context = await browser.newContext({
+            reducedMotion: "reduce",
+            ...(item.as && { storageState: await session(item.as) })
+        });
+        const page = await context.newPage();
+        await open(page, theme, item);
+        // Primer's own green has 4.1:1 there, see docs/limits.md.
+        const kinds = [".btn-default", ".btn-danger", ...(theme === "primer" ? [] : [".btn-primary"])];
+        for (const colorScheme of schemes) {
+            await page.emulateMedia({ colorScheme });
+            for (const kind of kinds) {
+                const button = page
+                    .locator(`${kind}:not(.no-text, :disabled)`)
+                    .filter({ visible: true })
+                    .first();
+                // Away from the header, which stays on top of the page.
+                await button.evaluate(node => node.scrollIntoView({ block: "center" }));
+                await button.hover();
+                await button.evaluate(node =>
+                    Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished))
+                );
+                // Axe gives no answer where a library lays a gradient or a tint over the colour.
+                const box = await button.boundingBox();
+                if (!box) throw new Error(`${kind} is not there`);
+                const drawn = await colorAt(page, Math.round(box.x + box.width / 2), Math.round(box.y + 4));
+                expect
+                    .soft(await button.evaluate(contrastOn, [drawn]), `${kind} on ${drawn}, ${colorScheme}`)
+                    .toBeGreaterThanOrEqual(4.5);
+            }
+        }
+        await context.close();
+    });
+}

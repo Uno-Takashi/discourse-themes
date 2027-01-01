@@ -42,6 +42,7 @@ differ:
 
 ## Contrast
 
-Text has at least 4.5:1 on every tested page while the pointer rests elsewhere. Discourse's own shades for less important text
-have 3.2:1 on white; the themes set the library's muted colour instead. Primer's main button has 4.1:1 while the pointer is on
-it; the colour is Primer's own. Axe cannot judge text over pictures.
+Text has at least 4.5:1 on every tested page, and the buttons also while the pointer is on them. Discourse's own shades for
+less important text have 3.2:1 on white; the themes set the library's muted colour instead. One exception: Primer's main
+button has 4.1:1 while the pointer is on it in the dark scheme; the colour is Primer's own. Axe cannot judge text over
+pictures.
