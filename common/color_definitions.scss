@@ -1,0 +1,186 @@
+// Beer CSS 5.0.4 for Discourse, 0.1.0. Made by a build: https://github.com/Uno-Takashi/discourse-themes
+:root:not(._) {
+    --font-family: var(--dt-font);
+    --heading-font-family: var(--dt-font-heading, var(--dt-font));
+    --d-font-family--monospace: var(--dt-font-mono);
+    --d-border-radius: var(--dt-radius);
+    --d-border-radius-large: var(--dt-radius-large, calc(var(--dt-radius) * 1.5));
+    --d-button-border-radius: var(--dt-radius);
+    --d-input-border-radius: var(--dt-radius);
+    --d-nav-pill-border-radius: var(--dt-radius);
+    --d-tag-border-radius: var(--dt-radius);
+    --token-radius-normal: var(--dt-radius);
+    --primary-very-low: color-mix(in srgb, var(--dt-text) 5%, var(--dt-page));
+    --primary-50: var(--primary-very-low);
+    --primary-low: color-mix(in srgb, var(--dt-text) 12%, var(--dt-page));
+    --primary-100: color-mix(in srgb, var(--dt-text) 8%, var(--dt-page));
+    --primary-200: var(--primary-low);
+    --primary-low-mid: color-mix(in srgb, var(--dt-text) 30%, var(--dt-page));
+    --primary-300: color-mix(in srgb, var(--dt-text) 24%, var(--dt-page));
+    --primary-400: var(--primary-low-mid);
+
+    --tertiary-25: color-mix(in srgb, var(--dt-link) 5%, var(--dt-page));
+    --tertiary-50: color-mix(in srgb, var(--dt-link) 8%, var(--dt-page));
+    --tertiary-100: color-mix(in srgb, var(--dt-link) 10%, var(--dt-page));
+    --tertiary-200: color-mix(in srgb, var(--dt-link) 14%, var(--dt-page));
+    --tertiary-300: color-mix(in srgb, var(--dt-link) 18%, var(--dt-page));
+    --tertiary-400: color-mix(in srgb, var(--dt-link) 24%, var(--dt-page));
+    --tertiary-very-low: var(--tertiary-50);
+    --tertiary-low: var(--tertiary-200);
+    --primary-medium: var(--dt-muted);
+    --hljs-comment: color-mix(in srgb, var(--dt-muted) 75%, var(--dt-text));
+    --hljs-bg: color-mix(in srgb, var(--primary-very-low) 50%, var(--secondary));
+    --primary-low-mid-or-secondary-high: var(--dt-muted);
+    --primary-low-mid-or-secondary-low: var(--dt-muted);
+    --primary-med-or-secondary-med: var(--dt-muted);
+    --primary-med-or-secondary-high: var(--dt-muted);
+    --primary-high-or-secondary-low: color-mix(in srgb, var(--dt-muted) 50%, var(--dt-text));
+    --primary-600: var(--dt-muted);
+    --primary-700: var(--dt-muted);
+    --primary-800: var(--dt-muted-strong, var(--dt-muted));
+    --header_primary-medium: var(--dt-header-muted, var(--dt-muted));
+    --header_primary-high: var(--dt-header-muted, var(--dt-muted));
+    --primary-high: var(--dt-muted-strong, var(--dt-muted));
+
+    --content-border-color: var(--dt-border);
+    --input-border-color: var(--dt-input-border, var(--dt-border));
+    --token-color-border-default: var(--dt-border);
+    --token-color-border-input: var(--dt-input-border, var(--dt-border));
+    --token-color-border-focused: var(--dt-ring, var(--dt-accent));
+    --d-content-background: var(--secondary);
+    --d-link-color: var(--dt-link);
+    --d-input-focused-color: var(--dt-ring, var(--dt-accent));
+    --d-hover: var(--dt-hover);
+    --d-selected: var(--dt-selected);
+    --d-selected-text-color: var(--dt-selected-text);
+    --d-button-default-icon-color: currentcolor;
+    --d-button-default-icon-color--hover: currentcolor;
+    --d-button-primary-icon-color: currentcolor;
+    --d-button-primary-icon-color--hover: currentcolor;
+    --d-button-danger-icon-color: currentcolor;
+    --d-button-danger-icon-color--hover: currentcolor;
+    --d-button-default-bg-color: var(--dt-button, var(--dt-hover));
+    --d-button-default-bg-color--hover: var(--dt-button-hover, var(--dt-selected));
+    --d-button-default-text-color: var(--dt-text);
+    --d-button-default-text-color--hover: var(--dt-text);
+    --d-button-primary-bg-color: var(--dt-accent);
+    --d-button-primary-text-color: var(--dt-on-accent);
+    --d-button-primary-text-color--hover: var(--dt-on-accent);
+    --d-button-flat-text-color: var(--dt-link);
+    --d-button-flat-icon-color: var(--dt-muted);
+
+    --d-nav-color: var(--dt-nav, var(--dt-muted));
+    --d-nav-color--hover: var(--dt-nav-active, var(--dt-text));
+    --d-nav-color--active: var(--dt-nav-active, var(--dt-text));
+    --d-nav-bg-color--hover: var(--dt-nav-hover-background, transparent);
+    --d-nav-bg-color--active: var(--dt-nav-active-background, transparent);
+
+    --d-sidebar-background: var(--dt-sidebar);
+    --d-sidebar-footer-fade: var(--dt-sidebar);
+    --d-sidebar-border-color: var(--dt-border);
+    --d-sidebar-link-color: var(--dt-sidebar-text, var(--dt-text));
+    --d-sidebar-highlight-background: var(--dt-hover);
+    --d-sidebar-highlight-color: var(--dt-text);
+    --d-sidebar-active-background: var(--dt-selected);
+    --d-sidebar-active-color: var(--dt-selected-text);
+    --d-sidebar-active-font-weight: 500;
+
+    --shadow-header: var(--dt-header-shadow, 0 1px 0 0 var(--dt-border));
+    --shadow-dropdown: var(--dt-shadow);
+    --shadow-menu-panel: var(--dt-shadow);
+    --shadow-card: var(--dt-shadow);
+    --shadow-modal: var(--dt-shadow);
+}
+
+:root {
+  --lib-font: Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", "Noto Sans", Arial, sans-serif;
+  --lib-speed2: .2s;
+  --lib-speed3: .3s;
+  --lib-elevate2: 0 .25rem .5rem 0 #0006;
+}
+
+:root {
+  --lib-primary: #6750a4;
+  --lib-on-primary: #fff;
+  --lib-primary-container: #e9ddff;
+  --lib-on-primary-container: #22005d;
+  --lib-secondary-container: #e8def8;
+  --lib-on-secondary-container: #1e192b;
+  --lib-tertiary: #7e5260;
+  --lib-tertiary-container: #ffd9e3;
+  --lib-on-tertiary-container: #31101d;
+  --lib-error: #ba1a1a;
+  --lib-on-error: #fff;
+  --lib-error-container: #ffdad6;
+  --lib-on-error-container: #410002;
+  --lib-surface: #fdf8fd;
+  --lib-on-surface: #1c1b1e;
+  --lib-on-surface-variant: #49454e;
+  --lib-outline: #7a757f;
+  --lib-outline-variant: #cac4cf;
+  --lib-surface-container-low: #f7f2f7;
+  --lib-surface-container: #f2ecf1;
+}
+
+:root {
+    --dt-page: var(--lib-surface);
+    --dt-text: var(--lib-on-surface);
+    --dt-muted: var(--lib-on-surface-variant);
+    --dt-border: var(--lib-outline-variant);
+    --dt-input-border: var(--lib-outline);
+    --dt-accent: var(--lib-primary);
+    --dt-on-accent: var(--lib-on-primary);
+    --dt-link: var(--lib-primary);
+    --dt-hover: var(--lib-surface-container);
+    --dt-selected: var(--lib-secondary-container);
+    --dt-selected-text: var(--lib-on-secondary-container);
+    --dt-danger: var(--lib-error);
+    --dt-success: var(--lib-primary);
+    --dt-warning: var(--lib-tertiary);
+    --dt-header: var(--lib-surface-container);
+    --dt-header-text: var(--lib-on-surface);
+    --dt-header-shadow: none;
+    --dt-sidebar: var(--lib-surface-container-low);
+    --dt-radius: 0.25rem;
+    --dt-radius-large: 1.75rem;
+    --dt-shadow: var(--lib-elevate2);
+    --dt-font: var(--lib-font);
+    --dt-font-mono: ui-monospace, monospace;
+    --dt-nav-active-background: var(--lib-secondary-container);
+    --dt-nav-active: var(--lib-on-secondary-container);
+}
+:root:not(._) {
+    --hljs-title: #a84e00;
+}
+
+@if schemeType() == "dark" {
+:root {
+  --lib-primary: #cfbcff;
+  --lib-on-primary: #381e72;
+  --lib-primary-container: #4f378a;
+  --lib-on-primary-container: #e9ddff;
+  --lib-secondary-container: #4a4458;
+  --lib-on-secondary-container: #e8def8;
+  --lib-tertiary: #efb8c8;
+  --lib-tertiary-container: #633b48;
+  --lib-on-tertiary-container: #ffd9e3;
+  --lib-error: #ffb4ab;
+  --lib-on-error: #690005;
+  --lib-error-container: #93000a;
+  --lib-on-error-container: #ffb4ab;
+  --lib-surface: #141316;
+  --lib-on-surface: #e6e1e6;
+  --lib-on-surface-variant: #cac4cf;
+  --lib-outline: #948f99;
+  --lib-outline-variant: #49454e;
+  --lib-surface-container-low: #1c1b1e;
+  --lib-surface-container: #201f22;
+}
+:root:not(._) {
+        --hljs-title: #f08d49;
+}
+
+}
+:root {
+
+}

@@ -1,0 +1,46 @@
+{
+    "name": "Beer CSS",
+    "component": false,
+    "authors": "Uno Takashi",
+    "about_url": "https://github.com/Uno-Takashi/discourse-themes",
+    "license_url": "https://github.com/Uno-Takashi/discourse-themes/blob/main/LICENSE",
+    "theme_version": "0.1.0",
+    "minimum_discourse_version": "2026.7.0",
+    "screenshots": [
+        "screenshots/light.webp",
+        "screenshots/dark.webp"
+    ],
+    "modifiers": {
+        "only_theme_color_schemes": true
+    },
+    "color_schemes": {
+        "Beer CSS Light": {
+            "primary": "1c1b1e",
+            "secondary": "fdf8fd",
+            "tertiary": "6750a4",
+            "quaternary": "ba1a1a",
+            "header_background": "f2ecf1",
+            "header_primary": "1c1b1e",
+            "highlight": "7e5260",
+            "selected": "e8def8",
+            "hover": "f2ecf1",
+            "danger": "ba1a1a",
+            "success": "6750a4",
+            "love": "ba1a1a"
+        },
+        "Beer CSS Dark": {
+            "primary": "e6e1e6",
+            "secondary": "141316",
+            "tertiary": "cfbcff",
+            "quaternary": "ffb4ab",
+            "header_background": "201f22",
+            "header_primary": "e6e1e6",
+            "highlight": "efb8c8",
+            "selected": "4a4458",
+            "hover": "201f22",
+            "danger": "ffb4ab",
+            "success": "cfbcff",
+            "love": "ffb4ab"
+        }
+    }
+}
