@@ -14,7 +14,8 @@ const ids: Record<string, number> = JSON.parse(
 export type PageCase = {
     name: string;
     path: string;
-    as?: "alice" | "admin";
+    /** Carol reads Arabic, which is written from right to left. */
+    as?: "alice" | "carol" | "admin";
     /** Something that is there once the page is drawn. */
     ready: string;
     /** Discourse's own page is wider than a phone. */
@@ -28,6 +29,7 @@ const topic = "/t/welcome-to-the-test-forum";
 
 export const cases: PageCase[] = [
     { name: "latest", path: "/latest", as: "alice", ready: ".topic-list-item", isShown: true },
+    { name: "latest-rtl", path: "/latest", as: "carol", ready: "html.rtl .topic-list-item" },
     { name: "latest-anonymous", path: "/latest", ready: ".topic-list-item" },
     { name: "categories", path: "/categories", as: "alice", ready: ".category-list, .category-boxes" },
     { name: "category", path: "/c/support", as: "alice", ready: ".category-drop.has-selection" },

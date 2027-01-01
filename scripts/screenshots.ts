@@ -19,7 +19,11 @@ const to = join(root, "artifacts");
 mkdirSync(to, { recursive: true });
 
 const browser = await chromium.launch();
-const states = { alice: await stateOf(browser, "alice"), admin: await stateOf(browser, "admin") };
+const states = {
+    alice: await stateOf(browser, "alice"),
+    carol: await stateOf(browser, "carol"),
+    admin: await stateOf(browser, "admin")
+};
 const jobs = (named.length > 0 ? named : themes()).flatMap(theme =>
     schemes.flatMap(scheme =>
         cases.filter(({ name }) => !wanted || wanted.includes(name)).map(item => ({ theme, scheme, item }))
