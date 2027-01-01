@@ -18,6 +18,8 @@ FileUtils.rm_f(Dir["#{Stylesheet::Manager.cache_fullpath}/{color_definitions,com
 # Not clear_theme_cache!: that one finds only what this process has asked for itself.
 Stylesheet::Manager.cache.clear
 Theme.expire_site_cache!
+# Discourse tells no other process that a new theme has settings of the site, and its pages then have no search.
+SiteSetting.notify_changed!
 # Many pages at once would otherwise ask for a file that is being written, and the web server would keep the empty answer.
 Theme.where(id: ids.values).each do |theme|
   manager = Stylesheet::Manager.new(theme_id: theme.id)

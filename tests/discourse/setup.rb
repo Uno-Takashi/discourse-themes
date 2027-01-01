@@ -109,4 +109,7 @@ people.first.tap do |alice|
   categories.each_value { |category| SidebarSectionLink.create!(user: alice, linkable: category) }
 end
 
+# Discourse makes the list of users from time to time; a new forum has none yet.
+DirectoryItem.refresh!
+
 puts "topics: #{Topic.listable_topics.count}"

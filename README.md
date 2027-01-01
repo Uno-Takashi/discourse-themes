@@ -52,6 +52,9 @@ Each theme brings a light and a dark palette, and Discourse uses them from the s
 palettes_; [docs/configuration.md](docs/configuration.md) says what follows it, and how to change the font or the corners.
 [docs/limits.md](docs/limits.md) says what a theme does not do.
 
+**If the search is missing after an installation**, restart Discourse, or save _Search experience_ among the theme's own site
+settings. Discourse sometimes does not hand these settings to a new theme, whichever theme it is.
+
 **If a page cannot be used any more**, open `/safe-mode` on your forum and turn the themes off.
 
 | Theme      | Topic                                                   | Composer, dark                                                              |
