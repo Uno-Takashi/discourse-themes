@@ -34,9 +34,6 @@ and on a phone.
 
 Needs Discourse 2026.7 or later; [docs/compatibility.md](docs/compatibility.md) lists what is tested.
 
-> There is no release yet. The branches and the archives come with the first one; until then, build the themes yourself
-> (see _Develop_ below) and upload them.
-
 1. In the admin interface: _Appearance → Themes → Install → From a git repository_.
 2. Enter `https://github.com/Uno-Takashi/discourse-themes`, and under _Show Advanced Options_ the branch of your theme, such as
    `theme/bootstrap`.
