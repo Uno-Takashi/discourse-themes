@@ -40,6 +40,5 @@ writeFileSync(
 
 The themes contain code of these projects. Written by scripts/notices.mjs.
 
-${text.join("\n")}
-`
+${text.join("\n")}`
 );
