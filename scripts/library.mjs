@@ -17,7 +17,3 @@ export async function tailwind(css, classes) {
     const compiler = await compile(css, { base: root, onDependency() {} });
     return compiler.build(classes);
 }
-
-/** A font of a package as part of the stylesheet: the field for the CSS takes no other file. */
-export const embedFont = (family, path) =>
-    `@font-face { font-family: "${family}"; src: url("data:font/woff2;base64,${readFileSync(join(modules, path)).toString("base64")}") format("woff2"); }`;

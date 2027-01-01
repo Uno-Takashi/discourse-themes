@@ -11,7 +11,16 @@ case "${1:-}" in
 up)
     mkdir -p dist
     compose up -d
-    until curl -fsS -o /dev/null "http://localhost:$E2E_PORT/srv/status" 2>/dev/null; do sleep 2; done
+    tries=0
+    until curl -fsS -o /dev/null "http://localhost:$E2E_PORT/srv/status" 2>/dev/null; do
+        # The first start makes the database and takes some minutes.
+        if ((++tries > 450)); then
+            echo "Discourse did not start within 15 minutes:" >&2
+            compose logs --tail 50 >&2
+            exit 1
+        fi
+        sleep 2
+    done
     ruby /setup/setup.rb
     ;;
 load)
