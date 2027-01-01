@@ -1,0 +1,267 @@
+// daisyUI 5.8.3 for Discourse, 0.1.0. Made by a build: https://github.com/Uno-Takashi/discourse-themes
+:root:not(._) {
+    --font-family: var(--dt-font);
+    --heading-font-family: var(--dt-font-heading, var(--dt-font));
+    --d-font-family--monospace: var(--dt-font-mono);
+    --d-border-radius: var(--dt-radius);
+    --d-border-radius-large: var(--dt-radius-large, calc(var(--dt-radius) * 1.5));
+    --d-button-border-radius: var(--dt-radius);
+    --d-input-border-radius: var(--dt-radius);
+    --d-nav-pill-border-radius: var(--dt-radius);
+    --d-tag-border-radius: var(--dt-radius);
+    --token-radius-normal: var(--dt-radius);
+    --primary-very-low: color-mix(in srgb, var(--dt-text) 5%, var(--dt-page));
+    --primary-50: var(--primary-very-low);
+    --primary-low: color-mix(in srgb, var(--dt-text) 12%, var(--dt-page));
+    --primary-100: color-mix(in srgb, var(--dt-text) 8%, var(--dt-page));
+    --primary-200: var(--primary-low);
+    --primary-low-mid: color-mix(in srgb, var(--dt-text) 30%, var(--dt-page));
+    --primary-300: color-mix(in srgb, var(--dt-text) 24%, var(--dt-page));
+    --primary-400: var(--primary-low-mid);
+
+    --tertiary-25: color-mix(in srgb, var(--dt-link) 5%, var(--dt-page));
+    --tertiary-50: color-mix(in srgb, var(--dt-link) 8%, var(--dt-page));
+    --tertiary-100: color-mix(in srgb, var(--dt-link) 10%, var(--dt-page));
+    --tertiary-200: color-mix(in srgb, var(--dt-link) 14%, var(--dt-page));
+    --tertiary-300: color-mix(in srgb, var(--dt-link) 18%, var(--dt-page));
+    --tertiary-400: color-mix(in srgb, var(--dt-link) 24%, var(--dt-page));
+    --tertiary-very-low: var(--tertiary-50);
+    --tertiary-low: var(--tertiary-200);
+    --primary-medium: var(--dt-muted);
+    --hljs-comment: color-mix(in srgb, var(--dt-muted) 75%, var(--dt-text));
+    --hljs-bg: color-mix(in srgb, var(--primary-very-low) 50%, var(--secondary));
+    --primary-low-mid-or-secondary-high: var(--dt-muted);
+    --primary-low-mid-or-secondary-low: var(--dt-muted);
+    --primary-med-or-secondary-med: var(--dt-muted);
+    --primary-med-or-secondary-high: var(--dt-muted);
+    --primary-high-or-secondary-low: color-mix(in srgb, var(--dt-muted) 50%, var(--dt-text));
+    --primary-600: var(--dt-muted);
+    --primary-700: var(--dt-muted);
+    --primary-800: var(--dt-muted-strong, var(--dt-muted));
+    --header_primary-medium: var(--dt-header-muted, var(--dt-muted));
+    --header_primary-high: var(--dt-header-muted, var(--dt-muted));
+    --primary-high: var(--dt-muted-strong, var(--dt-muted));
+
+    --content-border-color: var(--dt-border);
+    --input-border-color: var(--dt-input-border, var(--dt-border));
+    --token-color-border-default: var(--dt-border);
+    --token-color-border-input: var(--dt-input-border, var(--dt-border));
+    --token-color-border-focused: var(--dt-ring, var(--dt-accent));
+    --d-content-background: var(--secondary);
+    --d-link-color: var(--dt-link);
+    --d-input-focused-color: var(--dt-ring, var(--dt-accent));
+    --d-hover: var(--dt-hover);
+    --d-selected: var(--dt-selected);
+    --d-selected-text-color: var(--dt-selected-text);
+    --d-button-default-icon-color: currentcolor;
+    --d-button-default-icon-color--hover: currentcolor;
+    --d-button-primary-icon-color: currentcolor;
+    --d-button-primary-icon-color--hover: currentcolor;
+    --d-button-danger-icon-color: currentcolor;
+    --d-button-danger-icon-color--hover: currentcolor;
+    --d-button-default-bg-color: var(--dt-button, var(--dt-hover));
+    --d-button-default-bg-color--hover: var(--dt-button-hover, var(--dt-selected));
+    --d-button-default-text-color: var(--dt-text);
+    --d-button-default-text-color--hover: var(--dt-text);
+    --d-button-primary-bg-color: var(--dt-accent);
+    --d-button-primary-text-color: var(--dt-on-accent);
+    --d-button-primary-text-color--hover: var(--dt-on-accent);
+    --d-button-flat-text-color: var(--dt-link);
+    --d-button-flat-icon-color: var(--dt-muted);
+
+    --d-nav-color: var(--dt-nav, var(--dt-muted));
+    --d-nav-color--hover: var(--dt-nav-active, var(--dt-text));
+    --d-nav-color--active: var(--dt-nav-active, var(--dt-text));
+    --d-nav-bg-color--hover: var(--dt-nav-hover-background, transparent);
+    --d-nav-bg-color--active: var(--dt-nav-active-background, transparent);
+
+    --d-sidebar-background: var(--dt-sidebar);
+    --d-sidebar-footer-fade: var(--dt-sidebar);
+    --d-sidebar-border-color: var(--dt-border);
+    --d-sidebar-link-color: var(--dt-sidebar-text, var(--dt-text));
+    --d-sidebar-highlight-background: var(--dt-hover);
+    --d-sidebar-highlight-color: var(--dt-text);
+    --d-sidebar-active-background: var(--dt-selected);
+    --d-sidebar-active-color: var(--dt-selected-text);
+    --d-sidebar-active-font-weight: 500;
+
+    --shadow-header: var(--dt-header-shadow, 0 1px 0 0 var(--dt-border));
+    --shadow-dropdown: var(--dt-shadow);
+    --shadow-menu-panel: var(--dt-shadow);
+    --shadow-card: var(--dt-shadow);
+    --shadow-modal: var(--dt-shadow);
+}
+
+  :root {
+    --lib-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --lib-default-font-family: var(--lib-font-sans);
+  }
+
+  @supports (not ((-webkit-appearance: -apple-pay-button))) or (contain-intrinsic-size: 1px) {
+  }
+
+  :root {
+    --lib-color-base-100: oklch(100% 0 0);
+    --lib-color-base-200: oklch(98% 0 0);
+    --lib-color-base-300: oklch(95% 0 0);
+    --lib-color-base-content: oklch(21% .006 285.885);
+    --lib-color-primary: oklch(45% .24 277.023);
+    --lib-color-primary-content: oklch(93% .034 272.788);
+    --lib-color-info: oklch(74% .16 232.661);
+    --lib-color-info-content: oklch(29% .066 243.157);
+    --lib-color-success: oklch(76% .177 163.223);
+    --lib-color-success-content: oklch(37% .077 168.94);
+    --lib-color-warning: oklch(82% .189 84.429);
+    --lib-color-warning-content: oklch(41% .112 45.904);
+    --lib-color-error: oklch(71% .194 13.428);
+    --lib-color-error-content: oklch(27% .105 12.094);
+    --lib-radius-selector: .5rem;
+    --lib-radius-field: .25rem;
+    --lib-radius-box: .5rem;
+    --lib-size-selector: .25rem;
+    --lib-size-field: .25rem;
+    --lib-border: 1px;
+    --lib-depth: 1;
+    --lib-noise: 0;
+  }
+
+  :root {
+    --lib-color-base-100: oklch(100% 0 0);
+    --lib-color-base-200: oklch(98% 0 0);
+    --lib-color-base-300: oklch(95% 0 0);
+    --lib-color-base-content: oklch(21% .006 285.885);
+    --lib-color-primary: oklch(45% .24 277.023);
+    --lib-color-primary-content: oklch(93% .034 272.788);
+    --lib-color-info: oklch(74% .16 232.661);
+    --lib-color-info-content: oklch(29% .066 243.157);
+    --lib-color-success: oklch(76% .177 163.223);
+    --lib-color-success-content: oklch(37% .077 168.94);
+    --lib-color-warning: oklch(82% .189 84.429);
+    --lib-color-warning-content: oklch(41% .112 45.904);
+    --lib-color-error: oklch(71% .194 13.428);
+    --lib-color-error-content: oklch(27% .105 12.094);
+    --lib-radius-selector: .5rem;
+    --lib-radius-field: .25rem;
+    --lib-radius-box: .5rem;
+    --lib-size-selector: .25rem;
+    --lib-size-field: .25rem;
+    --lib-border: 1px;
+    --lib-depth: 1;
+    --lib-noise: 0;
+  }
+
+  :root {
+    --lib-page-has-backdrop: var(--lib-page-scroll-lock) 1;
+    --lib-page-scroll-bg: var(--lib-page-scroll-lock)
+    var(--lib-root-bg, #0000);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    :root {
+      --lib-page-scroll-bg: var(--lib-page-scroll-lock)
+    color-mix(in srgb, var(--lib-root-bg, #0000), oklch(0% 0 0) calc(var(--lib-page-has-backdrop, 0) * 40%));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+  }
+
+  :root {
+    --lib-page-has-scroll: initial;
+  }
+
+  :root {
+    --lib-page-scroll-lock: initial;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+  }
+
+  :root {
+    --lib-fx-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.34' numOctaves='4' stitchTiles='stitch'%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23a)' opacity='0.2'%3E%3C/rect%3E%3C/svg%3E");
+  }
+
+    @media (pointer: coarse) {
+    }
+
+    @media (pointer: coarse) {
+    }
+    @media (hover: hover) {
+    }
+
+:root {
+    --dt-page: var(--lib-color-base-100);
+    --dt-text: var(--lib-color-base-content);
+    --dt-muted: color-mix(in oklab, var(--lib-color-base-content) 70%, transparent);
+    --dt-border: var(--lib-color-base-300);
+    --dt-input-border: color-mix(in oklab, var(--lib-color-base-content) 20%, transparent);
+    --dt-accent: var(--lib-color-primary);
+    --dt-on-accent: var(--lib-color-primary-content);
+    --dt-link: var(--lib-color-primary);
+    --dt-hover: var(--lib-color-base-200);
+    --dt-selected: color-mix(in oklab, var(--lib-color-base-content) 10%, var(--lib-color-base-100));
+    --dt-selected-text: var(--lib-color-base-content);
+    --dt-danger: color-mix(in oklab, var(--lib-color-error) 60%, var(--lib-color-base-content));
+    --dt-success: color-mix(in oklab, var(--lib-color-success) 45%, var(--lib-color-base-content));
+    --dt-warning: var(--lib-color-warning);
+    --dt-header: var(--lib-color-base-100);
+    --dt-header-text: var(--lib-color-base-content);
+    --dt-sidebar: var(--lib-color-base-200);
+    --dt-radius: var(--lib-radius-field);
+    --dt-radius-large: var(--lib-radius-box);
+    --dt-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --dt-font: ui-sans-serif, system-ui, sans-serif;
+    --dt-font-mono: ui-monospace, monospace;
+    --dt-nav-line: var(--lib-color-base-content);
+}
+
+@if schemeType() == "dark" {
+@supports (not ((-webkit-appearance: -apple-pay-button))) or (contain-intrinsic-size: 1px) {
+  }
+
+  :root {
+    --lib-color-base-100: oklch(25.33% .016 252.42);
+    --lib-color-base-200: oklch(23.26% .014 253.1);
+    --lib-color-base-300: oklch(21.15% .012 254.09);
+    --lib-color-base-content: oklch(97.807% .029 256.847);
+    --lib-color-primary: oklch(58% .233 277.117);
+    --lib-color-primary-content: oklch(96% .018 272.314);
+    --lib-color-info: oklch(74% .16 232.661);
+    --lib-color-info-content: oklch(29% .066 243.157);
+    --lib-color-success: oklch(76% .177 163.223);
+    --lib-color-success-content: oklch(37% .077 168.94);
+    --lib-color-warning: oklch(82% .189 84.429);
+    --lib-color-warning-content: oklch(41% .112 45.904);
+    --lib-color-error: oklch(71% .194 13.428);
+    --lib-color-error-content: oklch(27% .105 12.094);
+    --lib-radius-selector: .5rem;
+    --lib-radius-field: .25rem;
+    --lib-radius-box: .5rem;
+    --lib-size-selector: .25rem;
+    --lib-size-field: .25rem;
+    --lib-border: 1px;
+    --lib-depth: 1;
+    --lib-noise: 0;
+  }
+
+    @media (pointer: coarse) {
+    }
+
+    @media (pointer: coarse) {
+    }
+    @media (hover: hover) {
+    }
+:root {
+        --lib-color-primary-content: #fff;
+    }
+:root {
+        --dt-link: color-mix(in oklab, var(--lib-color-primary) 55%, var(--lib-color-base-content));
+    }
+
+}
+:root {
+  --lib-color-base-100: #{$secondary};
+  --lib-color-base-content: #{$primary};
+}

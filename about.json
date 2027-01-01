@@ -1,0 +1,46 @@
+{
+    "name": "daisyUI",
+    "component": false,
+    "authors": "Uno Takashi",
+    "about_url": "https://github.com/Uno-Takashi/discourse-themes",
+    "license_url": "https://github.com/Uno-Takashi/discourse-themes/blob/main/LICENSE",
+    "theme_version": "0.1.0",
+    "minimum_discourse_version": "2026.7.0",
+    "screenshots": [
+        "screenshots/light.webp",
+        "screenshots/dark.webp"
+    ],
+    "modifiers": {
+        "only_theme_color_schemes": true
+    },
+    "color_schemes": {
+        "daisyUI Light": {
+            "primary": "18181b",
+            "secondary": "ffffff",
+            "tertiary": "422ad5",
+            "quaternary": "9d4654",
+            "header_background": "ffffff",
+            "header_primary": "18181b",
+            "highlight": "fcb700",
+            "selected": "e5e5e5",
+            "hover": "f8f8f8",
+            "danger": "9d4654",
+            "success": "23654d",
+            "love": "9d4654"
+        },
+        "daisyUI Dark": {
+            "primary": "ecf9ff",
+            "secondary": "1d232a",
+            "tertiary": "98a8ff",
+            "quaternary": "ffa4b5",
+            "header_background": "1d232a",
+            "header_primary": "ecf9ff",
+            "highlight": "fcb700",
+            "selected": "2e353d",
+            "hover": "191e24",
+            "danger": "ffa4b5",
+            "success": "9ee9d4",
+            "love": "ffa4b5"
+        }
+    }
+}
