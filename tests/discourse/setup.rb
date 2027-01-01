@@ -5,6 +5,8 @@
 SiteSetting.max_logins_per_ip_per_hour = 1000
 SiteSetting.max_logins_per_ip_per_minute = 1000
 SiteSetting.title = "Test forum"
+# Discourse sets it on an admin's first visit, and two visits at once end in an error.
+SiteSetting.bypass_wizard_check = true
 SiteSetting.disable_emails = "no" # There is no mail server; only the notice on every page goes.
 SiteSetting.external_system_avatars_enabled = false
 SiteSetting.tagging_enabled = true
