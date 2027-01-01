@@ -13,3 +13,4 @@ All notable changes to this project are documented here. The format follows
 - A build that rewrites the selectors of a library to Discourse's elements.
 - Tests in a real Discourse: a comparison with the library, contrast on every page, and phone width.
 - A branch and an archive for every theme at each release.
+- A preview site with eight pages in every theme: <https://uno-takashi.github.io/discourse-themes/>.

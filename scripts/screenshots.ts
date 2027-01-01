@@ -1,5 +1,5 @@
 /** Pictures of pages: node scripts/screenshots.ts [theme ...] [--pages=latest,topic] [--scheme=dark] [--phone] [--size=1280x720]
- * [--clean] (without the notice of a preview) */
+ * [--clean] (without the notice of a preview) [--strict] (fails where a page does not open) */
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
@@ -39,6 +39,7 @@ await Promise.all(
             try {
                 await open(page, theme, item);
             } catch (error) {
+                if ("strict" in options) process.exitCode = 1;
                 process.stderr.write(`${theme} ${scheme} ${item.name}: ${String(error).split("\n")[0]}\n`);
             }
             if ("clean" in options)

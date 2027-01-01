@@ -14,6 +14,9 @@ this repository's address; Discourse then finds the updates itself.
 | [Primer CSS](https://primer.style/) (GitHub)      | 22.3.5          | `theme/primer`    |
 | [Tabler](https://tabler.io/)                      | 1.8.8           | `theme/tabler`    |
 
+**[See every theme in the preview](https://uno-takashi.github.io/discourse-themes/)**: eight pages, light and dark, on a desktop
+and on a phone.
+
 ![The list of topics in all eight themes, light](docs/images/overview-light.webp)
 
 ![The list of topics in all eight themes, dark](docs/images/overview-dark.webp)
