@@ -133,21 +133,26 @@ for (const theme of themes)
 
         await test.step("a field is high enough for its text", async () => {
             const page = await shown("settings");
-            for (const field of ["select.form-kit__control-select", "input.form-kit__control-input"]) {
-                const room = await page
-                    .locator(field)
-                    .first()
-                    .evaluate(node => {
+            // Discourse 2026.7 has no selects here, and other names for its fields.
+            const rooms = await page
+                .locator(".setting :is(input[type=text], select)")
+                .filter({ visible: true })
+                .evaluateAll(nodes =>
+                    nodes.map(node => {
                         const style = getComputedStyle(node);
                         const inner =
                             node.clientHeight -
                             parseFloat(style.paddingTop) -
                             parseFloat(style.paddingBottom);
-                        return { inner: inner / parseFloat(style.fontSize), height: node.clientHeight };
-                    });
-                expect.soft(room.inner, field).toBeGreaterThanOrEqual(1.1);
-                expect.soft(room.height, field).toBeGreaterThanOrEqual(26);
-            }
+                        return {
+                            name: `${node.tagName} ${node.className}`,
+                            lines: inner / parseFloat(style.fontSize),
+                            height: node.clientHeight
+                        };
+                    })
+                );
+            expect(rooms.length).toBeGreaterThan(2);
+            expect.soft(rooms.filter(({ lines, height }) => lines < 1.1 || height < 26)).toEqual([]);
             await page.context().close();
         });
 
