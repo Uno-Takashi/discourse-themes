@@ -51,6 +51,10 @@ nav.post-controls .fade-out {
     box-shadow: 0 0 0 100vmax var(--d-sidebar-background);
     clip-path: inset(0 0 0 -100vmax);
 }
+/* Where a language is written from right to left, the edge is on the other side. Discourse turns other rules by itself. */
+html.rtl .sidebar-wrapper {
+    clip-path: inset(0 -100vmax 0 0);
+}
 
 /* As a menu (on a phone, or folded away) it lies on a panel in the colour of the page. */
 .menu-panel {

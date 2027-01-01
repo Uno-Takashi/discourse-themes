@@ -28,6 +28,10 @@ end
 
 admin = person("admin", admin: true)
 people = %w[alice bob carol dave].map { |name| person(name) }
+# One reader of a language that is written from right to left.
+SiteSetting.allow_user_locale = true if SiteSetting.respond_to?(:allow_user_locale=)
+SiteSetting.allowed_user_locales = "en|ar" if SiteSetting.respond_to?(:allowed_user_locales=)
+User.find_by(username: "carol").update!(locale: "ar")
 UserOption.update_all(mailing_list_mode: false)
 
 UserOption.update_all(skip_new_user_tips: true)

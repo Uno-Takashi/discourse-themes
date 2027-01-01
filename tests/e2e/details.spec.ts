@@ -90,6 +90,20 @@ const edgesOf = (page: Page, selectors: string[]) =>
         selectors
     );
 
+/** What is drawn at a point, which no property of a single element says. */
+const colorAt = async (page: Page, x: number, y: number) => {
+    const picture = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
+    return page.evaluate(async data => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const canvas = new OffscreenCanvas(1, 1).getContext("2d");
+        canvas?.drawImage(image, 0, 0);
+        const [red, green, blue] = canvas?.getImageData(0, 0, 1, 1).data ?? [];
+        return `rgb(${red}, ${green}, ${blue})`;
+    }, picture.toString("base64"));
+};
+
 /** What a library says about the place of its parts would break pages that are laid out for Discourse's. */
 for (const theme of themes)
     test(`${theme} leaves the layout to Discourse`, async ({ browser, session }) => {
@@ -191,6 +205,34 @@ for (const theme of themes)
             expect.soft(frame).not.toBe(behind);
             await page.context().close();
         });
+
+        for (const name of ["latest", "latest-rtl"])
+            await test.step(`the sidebar has its colour to the edge, and the page its own: ${name}`, async () => {
+                const page = await shown(name);
+                const isTurned = name === "latest-rtl";
+                const { edge, beside, sidebar, behind } = await page.evaluate(() => {
+                    const wrapper = document.querySelector(".sidebar-wrapper");
+                    if (!wrapper) throw new Error("no sidebar");
+                    const { left, right } = wrapper.getBoundingClientRect();
+                    const canvas = new OffscreenCanvas(1, 1).getContext("2d");
+                    const drawn = (node: Element) => {
+                        if (canvas) canvas.fillStyle = getComputedStyle(node).backgroundColor;
+                        canvas?.fillRect(0, 0, 1, 1);
+                        const [red, green, blue] = canvas?.getImageData(0, 0, 1, 1).data ?? [];
+                        return `rgb(${red}, ${green}, ${blue})`;
+                    };
+                    return {
+                        edge: [left - 3, right + 3],
+                        beside: [right + 6, left - 6],
+                        sidebar: drawn(wrapper),
+                        behind: drawn(document.documentElement)
+                    };
+                });
+                const side = Number(isTurned);
+                expect.soft(await colorAt(page, edge[side] ?? 0, 500), "at the edge").toBe(sidebar);
+                expect.soft(await colorAt(page, beside[side] ?? 0, 500), "beside it").toBe(behind);
+                await page.context().close();
+            });
 
         await test.step("the menu on a phone has one colour", async () => {
             const page = await shown("latest", { width: 390, height: 740 });
