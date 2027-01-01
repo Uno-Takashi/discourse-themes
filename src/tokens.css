@@ -46,6 +46,7 @@
     --primary-700: var(--dt-muted);
     --primary-800: var(--dt-muted-strong, var(--dt-muted));
     --header_primary-medium: var(--dt-header-muted, var(--dt-muted));
+    --header_primary-high: var(--dt-header-muted, var(--dt-muted));
     --primary-high: var(--dt-muted-strong, var(--dt-muted));
 
     --content-border-color: var(--dt-border);
