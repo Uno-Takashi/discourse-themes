@@ -27,7 +27,7 @@ and on a phone.
   elements: `.btn-primary` becomes Discourse's main button, with every state it has. A test compares the result with the
   library in a browser, property by property.
 - **Light and dark**, by the reader's system, without a setting: both palettes come with the theme.
-- **Readable**: 25 pages are checked with axe (the contrast of WCAG 2.2 AA) in both palettes, and fit a phone 360 px wide.
+- **Readable**: 27 pages are checked with axe (the contrast of WCAG 2.2 AA) in both palettes, and fit a phone 360 px wide.
 - **Styles only**: no JavaScript, no change to Discourse's pages, nothing loaded from other servers.
 
 ## 💾 Install

@@ -24,6 +24,28 @@
     color: var(--primary);
 }
 
+/* A hint in the search menu is a word to read, too. */
+.extra-hint {
+    color: var(--dt-muted);
+}
+
+/* The reader's own row in the list of users; Discourse 2026.7 gives it a colour too strong to read on in the dark. */
+.directory-table .me .directory-table__cell {
+    --highlight-low-or-medium: color-mix(in srgb, var(--highlight) 15%, var(--dt-page));
+    --primary-medium: var(--primary);
+}
+
+/* White on a mixed red, such as after too many searches, is too faint; the red itself is made to be read. */
+:is(.search-container, .user-main) .warning {
+    background-color: var(--danger);
+    color: var(--secondary);
+}
+
+/* The button beside the search field keeps the width of its text. */
+.search-bar .search-cta {
+    flex-shrink: 0;
+}
+
 /* `Reply` is a word to read, and seven tenths of a colour are too faint for that. */
 nav.post-controls .fade-out {
     opacity: 1;
