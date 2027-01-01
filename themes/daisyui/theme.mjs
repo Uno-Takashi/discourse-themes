@@ -44,8 +44,7 @@ export default {
     },
     follow: {
         "--lib-color-base-100": "secondary",
-        "--lib-color-base-content": "primary",
-        "--lib-color-success": "success"
+        "--lib-color-base-content": "primary"
     },
     page: { light: 'data-theme="light"', dark: 'data-theme="dark"' },
     samples: {

@@ -103,6 +103,12 @@ export const cases: PageCase[] = [
         }
     },
     {
+        name: "account",
+        path: "/u/alice/preferences/account",
+        as: "alice",
+        ready: ".user-preferences .emails"
+    },
+    {
         name: "notifications",
         path: "/u/alice/preferences/notifications",
         as: "alice",

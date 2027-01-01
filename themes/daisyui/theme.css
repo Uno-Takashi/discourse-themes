@@ -10,9 +10,9 @@
     --dt-hover: var(--lib-color-base-200);
     --dt-selected: color-mix(in oklab, var(--lib-color-base-content) 10%, var(--lib-color-base-100));
     --dt-selected-text: var(--lib-color-base-content);
-    /* daisyUI's red is made to write on; as text on a white page it has 2.9:1. */
+    /* daisyUI's red and green are made to write on; as text on a white page they have 2.9:1 and 2:1. */
     --dt-danger: color-mix(in oklab, var(--lib-color-error) 60%, var(--lib-color-base-content));
-    --dt-success: var(--lib-color-success);
+    --dt-success: color-mix(in oklab, var(--lib-color-success) 45%, var(--lib-color-base-content));
     --dt-warning: var(--lib-color-warning);
     --dt-header: var(--lib-color-base-100);
     --dt-header-text: var(--lib-color-base-content);
