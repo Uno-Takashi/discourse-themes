@@ -11,7 +11,7 @@ The library's parts (buttons, fields) keep the library's colours, except where t
 | --------- | ---------------------------------------------------- |
 | Basecoat  | background, text, main colour, hover, danger         |
 | Oat       | background, text, main colour, danger, success       |
-| daisyUI   | background, text, success                            |
+| daisyUI   | background, text                                     |
 | all other | nothing; use the library's variables, as shown below |
 
 ## The library's variables

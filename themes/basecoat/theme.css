@@ -13,7 +13,7 @@
     --dt-selected: var(--lib-accent);
     --dt-selected-text: var(--lib-accent-foreground);
     --dt-danger: var(--lib-destructive);
-    --dt-success: oklch(0.6 0.13 163);
+    --dt-success: oklch(0.5 0.13 163);
     --dt-warning: oklch(0.77 0.16 70);
     --dt-header: var(--lib-background);
     --dt-header-text: var(--lib-foreground);
@@ -30,4 +30,10 @@
 /* Basecoat's red on a tenth of it has 4.0:1. */
 .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header) {
     color: color-mix(in oklab, var(--lib-destructive) 85%, var(--lib-foreground));
+}
+
+@dark {
+    :root {
+        --dt-success: oklch(0.7 0.13 163);
+    }
 }

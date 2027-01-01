@@ -37,7 +37,7 @@ differ:
 | Basecoat        | The red of the button for deleting is a little darker; on its tint Basecoat's has 4.0:1.                     |
 | Bootstrap       | The second button has the colour of text in the dark scheme; Bootstrap's is too dark to read there (3.3:1).  |
 | Bulma           | Less important text is darker than Bulma's "weak" text.                                                      |
-| daisyUI, Tabler | The red of an error's text is mixed with the colour of text where the library's is too faint.                |
+| daisyUI, Tabler | Red and green text is mixed with the colour of text where the library's is too faint.                        |
 | daisyUI         | In the dark scheme the text on the main button is white instead of a very light blue, and links are lighter. |
 
 ## Contrast

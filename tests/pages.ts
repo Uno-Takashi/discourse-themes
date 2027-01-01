@@ -32,6 +32,16 @@ export const cases: PageCase[] = [
     { name: "categories", path: "/categories", as: "alice", ready: ".category-list, .category-boxes" },
     { name: "category", path: "/c/support", as: "alice", ready: ".category-drop.has-selection" },
     { name: "topic", path: topic, as: "alice", ready: ".topic-post .cooked table", isShown: true },
+    {
+        name: "topic-end",
+        path: topic,
+        as: "alice",
+        ready: ".topic-post .cooked table",
+        act: async page => {
+            await page.locator("#topic-footer-buttons").scrollIntoViewIfNeeded();
+            await page.locator(".d-header .topic-header-extra .discourse-tag").first().waitFor();
+        }
+    },
     { name: "login", path: "/login", ready: "#login-account-name", isShown: true },
     { name: "signup", path: "/signup", ready: ".signup-fullpage" },
     {
@@ -101,6 +111,12 @@ export const cases: PageCase[] = [
             await section.locator(".sidebar-section-header-button").click();
             await page.locator(".sidebar__edit-navigation-menu__filter-input-field").waitFor();
         }
+    },
+    {
+        name: "account",
+        path: "/u/alice/preferences/account",
+        as: "alice",
+        ready: ".user-preferences .emails"
     },
     {
         name: "notifications",

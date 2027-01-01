@@ -10,7 +10,7 @@
         "selected": "e5e5e5",
         "hover": "f8f8f8",
         "danger": "9d4654",
-        "success": "00d390",
+        "success": "23654d",
         "love": "9d4654"
     },
     "dark": {
@@ -24,7 +24,7 @@
         "selected": "2e353d",
         "hover": "191e24",
         "danger": "ffa4b5",
-        "success": "00d390",
+        "success": "9ee9d4",
         "love": "ffa4b5"
     }
 }
