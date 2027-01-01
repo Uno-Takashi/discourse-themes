@@ -1,0 +1,257 @@
+// Tabler 1.8.8 for Discourse, 0.1.0. Made by a build: https://github.com/Uno-Takashi/discourse-themes
+:root:not(._) {
+    --font-family: var(--dt-font);
+    --heading-font-family: var(--dt-font-heading, var(--dt-font));
+    --d-font-family--monospace: var(--dt-font-mono);
+    --d-border-radius: var(--dt-radius);
+    --d-border-radius-large: var(--dt-radius-large, calc(var(--dt-radius) * 1.5));
+    --d-button-border-radius: var(--dt-radius);
+    --d-input-border-radius: var(--dt-radius);
+    --d-nav-pill-border-radius: var(--dt-radius);
+    --d-tag-border-radius: var(--dt-radius);
+    --token-radius-normal: var(--dt-radius);
+    --primary-very-low: color-mix(in srgb, var(--dt-text) 5%, var(--dt-page));
+    --primary-50: var(--primary-very-low);
+    --primary-low: color-mix(in srgb, var(--dt-text) 12%, var(--dt-page));
+    --primary-100: color-mix(in srgb, var(--dt-text) 8%, var(--dt-page));
+    --primary-200: var(--primary-low);
+    --primary-low-mid: color-mix(in srgb, var(--dt-text) 30%, var(--dt-page));
+    --primary-300: color-mix(in srgb, var(--dt-text) 24%, var(--dt-page));
+    --primary-400: var(--primary-low-mid);
+
+    --tertiary-25: color-mix(in srgb, var(--dt-link) 5%, var(--dt-page));
+    --tertiary-50: color-mix(in srgb, var(--dt-link) 8%, var(--dt-page));
+    --tertiary-100: color-mix(in srgb, var(--dt-link) 10%, var(--dt-page));
+    --tertiary-200: color-mix(in srgb, var(--dt-link) 14%, var(--dt-page));
+    --tertiary-300: color-mix(in srgb, var(--dt-link) 18%, var(--dt-page));
+    --tertiary-400: color-mix(in srgb, var(--dt-link) 24%, var(--dt-page));
+    --tertiary-very-low: var(--tertiary-50);
+    --tertiary-low: var(--tertiary-200);
+    --primary-medium: var(--dt-muted);
+    --hljs-comment: color-mix(in srgb, var(--dt-muted) 75%, var(--dt-text));
+    --hljs-bg: color-mix(in srgb, var(--primary-very-low) 50%, var(--secondary));
+    --primary-low-mid-or-secondary-high: var(--dt-muted);
+    --primary-low-mid-or-secondary-low: var(--dt-muted);
+    --primary-med-or-secondary-med: var(--dt-muted);
+    --primary-med-or-secondary-high: var(--dt-muted);
+    --primary-high-or-secondary-low: color-mix(in srgb, var(--dt-muted) 50%, var(--dt-text));
+    --primary-600: var(--dt-muted);
+    --primary-700: var(--dt-muted);
+    --primary-800: var(--dt-muted-strong, var(--dt-muted));
+    --header_primary-medium: var(--dt-header-muted, var(--dt-muted));
+    --header_primary-high: var(--dt-header-muted, var(--dt-muted));
+    --primary-high: var(--dt-muted-strong, var(--dt-muted));
+
+    --content-border-color: var(--dt-border);
+    --input-border-color: var(--dt-input-border, var(--dt-border));
+    --token-color-border-default: var(--dt-border);
+    --token-color-border-input: var(--dt-input-border, var(--dt-border));
+    --token-color-border-focused: var(--dt-ring, var(--dt-accent));
+    --d-content-background: var(--secondary);
+    --d-link-color: var(--dt-link);
+    --d-input-focused-color: var(--dt-ring, var(--dt-accent));
+    --d-hover: var(--dt-hover);
+    --d-selected: var(--dt-selected);
+    --d-selected-text-color: var(--dt-selected-text);
+    --d-button-default-icon-color: currentcolor;
+    --d-button-default-icon-color--hover: currentcolor;
+    --d-button-primary-icon-color: currentcolor;
+    --d-button-primary-icon-color--hover: currentcolor;
+    --d-button-danger-icon-color: currentcolor;
+    --d-button-danger-icon-color--hover: currentcolor;
+    --d-button-default-bg-color: var(--dt-button, var(--dt-hover));
+    --d-button-default-bg-color--hover: var(--dt-button-hover, var(--dt-selected));
+    --d-button-default-text-color: var(--dt-text);
+    --d-button-default-text-color--hover: var(--dt-text);
+    --d-button-primary-bg-color: var(--dt-accent);
+    --d-button-primary-text-color: var(--dt-on-accent);
+    --d-button-primary-text-color--hover: var(--dt-on-accent);
+    --d-button-flat-text-color: var(--dt-link);
+    --d-button-flat-icon-color: var(--dt-muted);
+
+    --d-nav-color: var(--dt-nav, var(--dt-muted));
+    --d-nav-color--hover: var(--dt-nav-active, var(--dt-text));
+    --d-nav-color--active: var(--dt-nav-active, var(--dt-text));
+    --d-nav-bg-color--hover: var(--dt-nav-hover-background, transparent);
+    --d-nav-bg-color--active: var(--dt-nav-active-background, transparent);
+
+    --d-sidebar-background: var(--dt-sidebar);
+    --d-sidebar-footer-fade: var(--dt-sidebar);
+    --d-sidebar-border-color: var(--dt-border);
+    --d-sidebar-link-color: var(--dt-sidebar-text, var(--dt-text));
+    --d-sidebar-highlight-background: var(--dt-hover);
+    --d-sidebar-highlight-color: var(--dt-text);
+    --d-sidebar-active-background: var(--dt-selected);
+    --d-sidebar-active-color: var(--dt-selected-text);
+    --d-sidebar-active-font-weight: 500;
+
+    --shadow-header: var(--dt-header-shadow, 0 1px 0 0 var(--dt-border));
+    --shadow-dropdown: var(--dt-shadow);
+    --shadow-menu-panel: var(--dt-shadow);
+    --shadow-card: var(--dt-shadow);
+    --shadow-modal: var(--dt-shadow);
+}
+:root {
+  --lib-tblr-black: #000;
+  --lib-tblr-white: #fff;
+  --lib-tblr-gray-200: oklch(92.19% 0 0);
+  --lib-tblr-gray-400: oklch(71.55% 0 0);
+  --lib-tblr-gray-500: oklch(55.55% 0 0);
+  --lib-tblr-gray-700: oklch(37.15% 0 0);
+  --lib-tblr-gray-800: oklch(26.86% 0 0);
+  --lib-tblr-gray-900: oklch(20.46% 0 0);
+  --lib-tblr-primary: oklch(54.6% .1724 254.2);
+  --lib-tblr-secondary: oklch(55.55% 0 0);
+  --lib-tblr-success: oklch(53.46% .1665 145.43);
+  --lib-tblr-info: oklch(55.4% .1358 246.81);
+  --lib-tblr-warning: oklch(56% .15 71.02);
+  --lib-tblr-danger: oklch(57.5% .1941 25.59);
+  --lib-tblr-dark: oklch(20.46% 0 0);
+  --lib-tblr-font-sans-serif: system-ui, -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+  --lib-tblr-font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+  --lib-tblr-body-font-family: var(--lib-tblr-font-sans-serif);
+  --lib-tblr-body-color: light-dark(oklch(20.46% 0 0), oklch(92.19% 0 0));
+  --lib-tblr-body-bg: light-dark(oklch(98.51% 0 0), oklch(20.46% 0 0));
+  --lib-tblr-secondary-color: light-dark(color-mix(in oklab, var(--lib-tblr-body-color) 75%, transparent), color-mix(in oklab, var(--lib-tblr-body-color) 75%, transparent));
+  --lib-tblr-secondary-bg: light-dark(oklch(92.19% 0 0), oklch(26.86% 0 0));
+  --lib-tblr-tertiary-bg: light-dark(oklch(97.02% 0 0), oklch(23.66% 0 none));
+  --lib-tblr-link-color: light-dark(var(--lib-tblr-primary), color-mix(in oklab, var(--lib-tblr-white) 40%, var(--lib-tblr-primary)));
+  --lib-tblr-border-width: 1px;
+  --lib-tblr-border-style: solid;
+  --lib-tblr-border-color: light-dark(var(--lib-tblr-gray-200), oklch(from var(--lib-tblr-dark) calc(l + .08) c h));
+  --lib-tblr-border-color-translucent: light-dark(color-mix(in oklab, var(--lib-tblr-gray-800) 11.9%, transparent), #ffffff14);
+  --lib-tblr-border-radius: 6px;
+  --lib-tblr-border-radius-lg: 8px;
+  --lib-tblr-border-radius-pill: 100rem;
+  --lib-tblr-box-shadow: 0px 2px 4px -1px color-mix(in oklab, var(--lib-tblr-shadow-color) 15%, transparent), 0px 4px 6px -1px color-mix(in oklab, var(--lib-tblr-shadow-color) 20%, transparent);
+  --lib-tblr-focus-ring-width: 2px;
+  --lib-tblr-focus-ring-offset: 2px;
+  --lib-tblr-focus-ring-opacity: .5;
+  --lib-tblr-focus-ring-opacity-dark: .75;
+  --lib-tblr-focus-ring-color: light-dark(color-mix(in oklab, var(--lib-tblr-primary) calc(var(--lib-tblr-focus-ring-opacity) * 100%), var(--lib-tblr-body-bg)), color-mix(in oklab, var(--lib-tblr-primary) calc(var(--lib-tblr-focus-ring-opacity-dark) * 100%), var(--lib-tblr-body-bg)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+}
+
+:root {
+  --lib-tblr-dir: 1;
+  --lib-tblr-font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+  --lib-tblr-font-sans-serif: system-ui, -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+  --lib-tblr-gray-50: oklch(98.51% 0 0);
+  --lib-tblr-gray-200: oklch(92.19% 0 0);
+  --lib-tblr-gray-400: oklch(71.55% 0 0);
+  --lib-tblr-gray-500: oklch(55.55% 0 0);
+  --lib-tblr-gray-700: oklch(37.15% 0 0);
+  --lib-tblr-gray-800: oklch(26.86% 0 0);
+  --lib-tblr-gray-900: oklch(20.46% 0 0);
+  --lib-tblr-white: #fff;
+  --lib-tblr-black: #000;
+  --lib-tblr-primary: oklch(54.6% .1724 254.2);
+  --lib-tblr-primary-fg: oklch(from var(--lib-tblr-primary) clamp(.2046, (.669 - l) * 1000, .9851) 0 0);
+  --lib-tblr-primary-text: light-dark(oklch(from var(--lib-tblr-primary) min(l, .47) calc(c * .84) h), oklch(from var(--lib-tblr-primary) max(l, .7) calc(c * .84) h));
+  --lib-tblr-primary-darken: oklch(from var(--lib-tblr-primary) calc(l - .06) c h);
+  --lib-tblr-primary-lt: color-mix(in oklab, var(--lib-tblr-primary) 10%, transparent);
+  --lib-tblr-secondary: light-dark(oklch(55.55% 0 0), oklch(71.55% 0 0));
+  --lib-tblr-secondary-fg: light-dark(oklch(98.51% 0 0), oklch(20.46% 0 0));
+  --lib-tblr-secondary-text: light-dark(oklch(47% 0 0), oklch(71.55% 0 0));
+  --lib-tblr-secondary-darken: light-dark(oklch(49.55% 0 0), oklch(65.55% 0 0));
+  --lib-tblr-success: oklch(53.46% .1665 145.43);
+  --lib-tblr-info: oklch(55.4% .1358 246.81);
+  --lib-tblr-warning: oklch(56% .15 71.02);
+  --lib-tblr-danger: oklch(57.5% .1941 25.59);
+  --lib-tblr-danger-fg: oklch(from var(--lib-tblr-danger) clamp(.2046, (.669 - l) * 1000, .9851) 0 0);
+  --lib-tblr-danger-darken: oklch(from var(--lib-tblr-danger) calc(l - .06) c h);
+  --lib-tblr-dark: oklch(20.46% 0 0);
+  --lib-tblr-font-weight-medium: 500;
+  --lib-tblr-shadow-color: light-dark(#12121766, #000);
+  --lib-tblr-shadow-input: 0 1px 2px 0 color-mix(in oklab, var(--lib-tblr-shadow-color) 12.5%, transparent);
+  --lib-tblr-border-radius-scale: 1;
+  --lib-tblr-border-radius-md: calc(6px * var(--lib-tblr-border-radius-scale, 1));
+  --lib-tblr-border-radius-lg: calc(8px * var(--lib-tblr-border-radius-scale, 1));
+  --lib-tblr-border-radius-pill: 100rem;
+  --lib-tblr-border-radius: var(--lib-tblr-border-radius-md);
+  --lib-tblr-btn-input-fg: var(--lib-tblr-body-color);
+  --lib-tblr-btn-input-bg: var(--lib-tblr-bg-forms);
+  --lib-tblr-btn-input-padding-y: .5625rem;
+  --lib-tblr-btn-input-padding-x: 1rem;
+  --lib-tblr-btn-input-font-size: .875rem;
+  --lib-tblr-btn-input-line-height: 1.25rem;
+  --lib-tblr-btn-input-border-radius: var(--lib-tblr-border-radius);
+  --lib-tblr-control-checked-bg: var(--lib-tblr-primary);
+  --lib-tblr-control-checked-border-color: var(--lib-tblr-border-color-translucent);
+  --lib-tblr-control-disabled-bg: var(--lib-tblr-bg-forms-disabled);
+  --lib-tblr-control-disabled-opacity: .5;
+  --lib-tblr-control-transition-duration: .15s;
+  --lib-tblr-control-transition-timing: ease-in-out;
+  --lib-tblr-control-transition-overshoot: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+:root {
+  --lib-tblr-bg-surface: light-dark(var(--lib-tblr-bg-surface-primary), var(--lib-tblr-gray-800));
+  --lib-tblr-bg-surface-primary: var(--lib-tblr-white);
+  --lib-tblr-bg-surface-secondary: light-dark(var(--lib-tblr-gray-50), var(--lib-tblr-gray-900));
+  --lib-tblr-bg-forms: light-dark(var(--lib-tblr-bg-surface), var(--lib-tblr-gray-900));
+  --lib-tblr-bg-forms-disabled: light-dark(var(--lib-tblr-bg-surface-secondary), var(--lib-tblr-fill-tertiary));
+  --lib-tblr-body-color: light-dark(var(--lib-tblr-gray-800), var(--lib-tblr-gray-200));
+  --lib-tblr-body-bg: light-dark(var(--lib-tblr-bg-surface-secondary), var(--lib-tblr-gray-900));
+  --lib-tblr-link-color: light-dark(var(--lib-tblr-primary), color-mix(in oklab, var(--lib-tblr-white) 40%, var(--lib-tblr-primary)));
+  --lib-tblr-secondary: light-dark(var(--lib-tblr-gray-500), var(--lib-tblr-gray-400));
+  --lib-tblr-tertiary: light-dark(var(--lib-tblr-gray-500), var(--lib-tblr-gray-400));
+  --lib-tblr-border-color: light-dark(var(--lib-tblr-gray-200), var(--lib-tblr-gray-700));
+  --lib-tblr-border-color-translucent: light-dark(color-mix(in oklab, var(--lib-tblr-gray-800) 11.9%, transparent), var(--lib-tblr-dark-mode-border-color-translucent));
+  --lib-tblr-border-active-color: light-dark(var(--lib-tblr-gray-400), var(--lib-tblr-dark-mode-border-active-color));
+  --lib-tblr-fill-tertiary: light-dark(color-mix(in oklab, var(--lib-tblr-body-color) 4%, transparent), color-mix(in oklab, var(--lib-tblr-body-color) 6%, transparent));
+  --lib-tblr-dark-mode-border-color-translucent: #ffffff14;
+  --lib-tblr-dark-mode-border-active-color: oklch(from var(--lib-tblr-dark) calc(l + .12) c h);
+}
+
+@media print {
+}
+
+:root {
+    --dt-page: var(--lib-tblr-bg-surface);
+    --dt-text: var(--lib-tblr-body-color);
+    --dt-muted: var(--lib-tblr-secondary-color);
+    --dt-border: var(--lib-tblr-border-color);
+    --dt-accent: var(--lib-tblr-primary);
+    --dt-on-accent: var(--lib-tblr-primary-fg);
+    --dt-link: var(--lib-tblr-link-color);
+    --dt-hover: var(--lib-tblr-bg-surface-secondary);
+    --dt-selected: var(--lib-tblr-primary-lt);
+    --dt-selected-text: color-mix(in oklab, var(--lib-tblr-link-color) 85%, var(--lib-tblr-body-color));
+    --dt-danger: var(--lib-tblr-danger);
+    --dt-success: var(--lib-tblr-success);
+    --dt-warning: var(--lib-tblr-warning);
+    --dt-header: var(--lib-tblr-bg-surface);
+    --dt-header-text: var(--lib-tblr-body-color);
+    --dt-sidebar: var(--lib-tblr-body-bg);
+    --dt-radius: var(--lib-tblr-border-radius);
+    --dt-radius-large: var(--lib-tblr-border-radius-lg);
+    --dt-shadow: var(--lib-tblr-box-shadow);
+    --dt-font: var(--lib-tblr-font-sans-serif);
+    --dt-font-mono: var(--lib-tblr-font-monospace);
+    --dt-nav-line: var(--lib-tblr-primary);
+}
+
+@if schemeType() == "dark" {
+html:not(._) :not(#_):where(select:not(.pika-select, .flatpickr-monthDropdown-months)):not(._) {
+  --lib-tblr-control-select-bg: var(--lib-tblr-control-select-bg-dark);
+}
+
+:root {
+  --lib-tblr-btn-color: oklch(from var(--lib-tblr-dark) calc(l - .02) c h);
+}
+
+@media print {
+}
+
+:root {
+        --dt-danger: color-mix(in oklab, var(--lib-tblr-danger) 65%, var(--lib-tblr-body-color));
+        --dt-success: color-mix(in oklab, var(--lib-tblr-success) 65%, var(--lib-tblr-body-color));
+    }
+
+}
+:root {
+
+}

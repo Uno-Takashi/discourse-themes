@@ -1,0 +1,46 @@
+{
+    "name": "Tabler",
+    "component": false,
+    "authors": "Uno Takashi",
+    "about_url": "https://github.com/Uno-Takashi/discourse-themes",
+    "license_url": "https://github.com/Uno-Takashi/discourse-themes/blob/main/LICENSE",
+    "theme_version": "0.1.0",
+    "minimum_discourse_version": "2026.7.0",
+    "screenshots": [
+        "screenshots/light.webp",
+        "screenshots/dark.webp"
+    ],
+    "modifiers": {
+        "only_theme_color_schemes": true
+    },
+    "color_schemes": {
+        "Tabler Light": {
+            "primary": "262626",
+            "secondary": "ffffff",
+            "tertiary": "066fd1",
+            "quaternary": "d33637",
+            "header_background": "ffffff",
+            "header_primary": "262626",
+            "highlight": "a96100",
+            "selected": "e6f0fa",
+            "hover": "fafafa",
+            "danger": "d33637",
+            "success": "008424",
+            "love": "d33637"
+        },
+        "Tabler Dark": {
+            "primary": "e5e5e5",
+            "secondary": "262626",
+            "tertiary": "79aae7",
+            "quaternary": "e17c74",
+            "header_background": "262626",
+            "header_primary": "e5e5e5",
+            "highlight": "a96100",
+            "selected": "232d37",
+            "hover": "171717",
+            "danger": "e17c74",
+            "success": "68a76c",
+            "love": "e17c74"
+        }
+    }
+}
