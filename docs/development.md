@@ -33,6 +33,12 @@ less, `BROWSER=firefox` for another browser. `scripts/in-container.sh` does the 
 its libraries are missing. `E2E_PORT=18326 DISCOURSE_VERSION=2026.7.8 scripts/discourse.sh up` starts a second forum with
 another version. `pnpm screenshots oat --pages=topic` takes pictures; `scripts/pictures.sh` makes those of the README, which are also shown where Discourse lists its themes.
 
+## The preview site
+
+`site/` has the page, and `scripts/site.sh` puts it into `artifacts/site` with pictures from the test forum (needs `cwebp`).
+`node tests/site.ts` goes through every choice. `.github/workflows/pages.yml` does both and publishes the result when `main`
+changes.
+
 ## Adding a library
 
 1. Add it as a development dependency with an exact version.

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Discourse themes from UI kits</title>
+        <meta
+            name="description"
+            content="Eight Discourse themes made from the CSS of UI kits: Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Oat UI, Primer CSS and Tabler."
+        />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="style.css" />
+        <script type="module" src="script.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Discourse themes from UI kits</h1>
+            <p>
+                Real pages of a Discourse forum in every theme.
+                <a href="https://github.com/Uno-Takashi/discourse-themes#readme">Install one from GitHub</a>
+            </p>
+        </header>
+        <main>
+            <form id="choices">
+                <fieldset>
+                    <legend>Theme</legend>
+                    <div class="options" data-name="theme"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Page</legend>
+                    <div class="options" data-name="page"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Palette</legend>
+                    <div class="options" data-name="scheme"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Screen</legend>
+                    <div class="options" data-name="screen"></div>
+                </fieldset>
+            </form>
+            <figure id="view">
+                <img id="picture" alt="" />
+                <figcaption><span id="caption" aria-live="polite"></span> <a id="library"></a></figcaption>
+            </figure>
+            <noscript>
+                <p>
+                    The preview needs JavaScript. The
+                    <a href="https://github.com/Uno-Takashi/discourse-themes#-usage">README</a> shows pictures
+                    without it.
+                </p>
+            </noscript>
+        </main>
+        <footer>
+            <p>
+                The pictures are taken from
+                <!-- version -->. This project is not affiliated with, endorsed by or supported by Civilized
+                Discourse Construction Kit, GitHub or the projects behind the libraries.
+            </p>
+        </footer>
+    </body>
+</html>

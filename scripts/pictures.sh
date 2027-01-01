@@ -4,8 +4,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p docs/images
 
-node scripts/screenshots.ts --pages=latest --size=1280x720 --clean
+node scripts/screenshots.ts --pages=latest,topic,composer --size=1280x720 --clean
 themes=$(for folder in themes/*/; do basename "$folder"; done)
+for theme in $themes; do
+    cwebp -quiet -q 82 "artifacts/$theme-topic-light.png" -o "docs/images/$theme-topic.webp"
+    cwebp -quiet -q 82 "artifacts/$theme-composer-dark.png" -o "docs/images/$theme-composer.webp"
+done
 for scheme in light dark; do
     for theme in $themes; do
         cwebp -quiet -q 82 "artifacts/$theme-latest-$scheme.png" -o "docs/images/$theme-$scheme.webp"

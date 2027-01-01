@@ -1,0 +1,73 @@
+name: Preview site
+
+on:
+    push:
+        branches: [main]
+        paths:
+            [
+                site/**,
+                scripts/**,
+                src/**,
+                themes/**,
+                tests/**,
+                package.json,
+                pnpm-lock.yaml,
+                .github/workflows/pages.yml
+            ]
+    # The site is made, but not published, when a pull request changes how.
+    pull_request:
+        paths: [site/**, scripts/site.*, scripts/screenshots.ts, tests/site.ts, .github/workflows/pages.yml]
+    workflow_dispatch:
+
+concurrency:
+    group: pages-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+env:
+    # Dependabot does not see this version; keep it equal to "packageManager" in package.json.
+    PNPM_VERSION: 12.31.0
+    DISCOURSE_VERSION: 2027.1.0-latest
+
+jobs:
+    build:
+        name: Pictures of every theme
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: lts/*
+            - run: npm install --global "pnpm@$PNPM_VERSION"
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm exec playwright install --with-deps --only-shell chromium
+            - run: sudo apt-get install --yes --no-install-recommends webp
+            - run: pnpm build
+            - run: scripts/discourse.sh up
+            - run: scripts/discourse.sh load
+            - run: scripts/site.sh
+            - run: node tests/site.ts
+            - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+              with:
+                  path: artifacts/site
+
+    deploy:
+        name: Publish
+        if: github.ref == 'refs/heads/main'
+        needs: build
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - id: deployment
+              uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
