@@ -31,6 +31,9 @@
 .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header) {
     color: color-mix(in oklab, var(--lib-destructive) 85%, var(--lib-foreground));
 }
+.btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header):hover {
+    color: color-mix(in oklab, var(--lib-destructive) 75%, var(--lib-foreground));
+}
 
 @dark {
     :root {
