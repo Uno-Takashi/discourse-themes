@@ -1,0 +1,616 @@
+// Bulma 1.0.4 for Discourse, 0.1.0. Made by a build: https://github.com/Uno-Takashi/discourse-themes
+:not(#_):where(.btn) {
+    background-image: none;
+}
+:not(#_):where(.form-kit__control-input) { height: auto; }
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._) {
+  appearance: none;
+  border-style: solid;
+  border-color: #0000;
+  border-width: var(--lib-bulma-control-border-width);
+  border-radius: var(--lib-bulma-control-radius);
+  box-shadow: none;
+  font-size: var(--lib-bulma-control-size);
+  height: var(--lib-bulma-control-height);
+  line-height: var(--lib-bulma-control-line-height);
+  padding-bottom: var(--lib-bulma-control-padding-vertical);
+  padding-left: var(--lib-bulma-control-padding-horizontal);
+  padding-right: var(--lib-bulma-control-padding-horizontal);
+  padding-top: var(--lib-bulma-control-padding-vertical);
+  transition-duration: var(--lib-bulma-duration);
+  vertical-align: top;
+  justify-content: flex-start;
+  align-items: center;
+  transition-property: background-color, border-color, box-shadow, color;
+  display: inline-flex;
+  position: relative;
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  border-style: solid !important;
+  border-color: #0000 !important;
+  border-width: var(--lib-bulma-control-border-width) !important;
+  padding-bottom: var(--lib-bulma-control-padding-vertical) !important;
+  padding-left: var(--lib-bulma-control-padding-horizontal) !important;
+  padding-right: var(--lib-bulma-control-padding-horizontal) !important;
+  padding-top: var(--lib-bulma-control-padding-vertical) !important;
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):focus, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):focus, :not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):focus, :not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):focus-visible, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):focus-visible, :not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):focus-visible, :not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):focus-within, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):focus-within, :not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):focus-within, :not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):active, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):active, :not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):active {
+  outline: none;
+}
+
+:not(#_)[disabled]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_)[disabled]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_)[disabled]:where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._) {
+  cursor: not-allowed;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._) {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._) {
+  --lib-bulma-button-weight: var(--lib-bulma-weight-medium);
+  --lib-bulma-button-border-style: solid;
+  --lib-bulma-button-border-width: var(--lib-bulma-control-border-width);
+  --lib-bulma-button-padding-vertical: .5em;
+  --lib-bulma-button-padding-horizontal: 1em;
+  --lib-bulma-button-disabled-background-color: var(--lib-bulma-scheme-main);
+  --lib-bulma-button-disabled-border-color: var(--lib-bulma-border);
+  --lib-bulma-button-disabled-shadow: none;
+  --lib-bulma-button-disabled-opacity: .5;
+  --lib-bulma-button-h: var(--lib-bulma-scheme-h);
+  --lib-bulma-button-s: var(--lib-bulma-scheme-s);
+  --lib-bulma-button-background-l: var(--lib-bulma-scheme-main-l);
+  --lib-bulma-button-background-l-delta: 0%;
+  --lib-bulma-button-hover-background-l-delta: var(--lib-bulma-hover-background-l-delta);
+  --lib-bulma-button-active-background-l-delta: var(--lib-bulma-active-background-l-delta);
+  --lib-bulma-button-color-l: var(--lib-bulma-text-strong-l);
+  --lib-bulma-button-border-l: var(--lib-bulma-border-l);
+  --lib-bulma-button-border-l-delta: 0%;
+  --lib-bulma-button-hover-border-l-delta: var(--lib-bulma-hover-border-l-delta);
+  --lib-bulma-button-active-border-l-delta: var(--lib-bulma-active-border-l-delta);
+  --lib-bulma-button-outer-shadow-h: 0;
+  --lib-bulma-button-outer-shadow-s: 0%;
+  --lib-bulma-button-outer-shadow-l: 20%;
+  --lib-bulma-button-outer-shadow-a: .05;
+  background-color: hsl(var(--lib-bulma-button-h), var(--lib-bulma-button-s), calc(var(--lib-bulma-button-background-l) + var(--lib-bulma-button-background-l-delta)));
+  border-color: hsl(var(--lib-bulma-button-h), var(--lib-bulma-button-s), calc(var(--lib-bulma-button-border-l) + var(--lib-bulma-button-border-l-delta)));
+  border-style: var(--lib-bulma-button-border-style);
+  border-width: var(--lib-bulma-button-border-width);
+  box-shadow: 0px .0625em .125em hsla(var(--lib-bulma-button-outer-shadow-h), var(--lib-bulma-button-outer-shadow-s), var(--lib-bulma-button-outer-shadow-l), var(--lib-bulma-button-outer-shadow-a)), 0px .125em .25em hsla(var(--lib-bulma-button-outer-shadow-h), var(--lib-bulma-button-outer-shadow-s), var(--lib-bulma-button-outer-shadow-l), var(--lib-bulma-button-outer-shadow-a));
+  color: hsl(var(--lib-bulma-button-h), var(--lib-bulma-button-s), var(--lib-bulma-button-color-l));
+  cursor: pointer;
+  font-weight: var(--lib-bulma-button-weight);
+  height: auto;
+  padding-bottom: calc(var(--lib-bulma-button-padding-vertical) - var(--lib-bulma-button-border-width));
+  padding-left: calc(var(--lib-bulma-button-padding-horizontal) - var(--lib-bulma-button-border-width));
+  padding-right: calc(var(--lib-bulma-button-padding-horizontal) - var(--lib-bulma-button-border-width));
+  padding-top: calc(var(--lib-bulma-button-padding-vertical) - var(--lib-bulma-button-border-width));
+  text-align: center;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):hover {
+  --lib-bulma-button-background-l-delta: var(--lib-bulma-button-hover-background-l-delta);
+  --lib-bulma-button-border-l-delta: var(--lib-bulma-button-hover-border-l-delta);
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):focus-visible {
+  --lib-bulma-button-border-width: 1px;
+  border-color: hsl(var(--lib-bulma-focus-h), var(--lib-bulma-focus-s), var(--lib-bulma-focus-l));
+  box-shadow: var(--lib-bulma-focus-shadow-size) hsla(var(--lib-bulma-focus-h), var(--lib-bulma-focus-s), var(--lib-bulma-focus-l), var(--lib-bulma-focus-shadow-alpha));
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):active {
+  --lib-bulma-button-background-l-delta: var(--lib-bulma-button-active-background-l-delta);
+  --lib-bulma-button-border-l-delta: var(--lib-bulma-button-active-border-l-delta);
+  --lib-bulma-button-outer-shadow-a: 0;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._)[disabled] {
+  background-color: var(--lib-bulma-button-disabled-background-color);
+  border-color: var(--lib-bulma-button-disabled-border-color);
+  box-shadow: var(--lib-bulma-button-disabled-shadow);
+  opacity: var(--lib-bulma-button-disabled-opacity);
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.btn-primary:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close), .badge-notification:not(.new-topic, .d-header *)):not(._) {
+  --lib-bulma-button-h: var(--lib-bulma-primary-h);
+  --lib-bulma-button-s: var(--lib-bulma-primary-s);
+  --lib-bulma-button-background-l: var(--lib-bulma-primary-l);
+  --lib-bulma-button-border-l: var(--lib-bulma-primary-l);
+  --lib-bulma-button-border-width: 0px;
+  --lib-bulma-button-color-l: var(--lib-bulma-primary-invert-l);
+  --lib-bulma-button-outer-shadow-a: 0;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.btn-primary:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close), .badge-notification:not(.new-topic, .d-header *)):not(._):focus-visible {
+  --lib-bulma-button-border-width: 1px;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.btn-primary:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close), .badge-notification:not(.new-topic, .d-header *)):not(._)[disabled] {
+  background-color: var(--lib-bulma-primary);
+  border-color: var(--lib-bulma-primary);
+  box-shadow: none;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-info, .form-kit__alert.alert-info):not(._) {
+  --lib-bulma-button-h: var(--lib-bulma-info-h);
+  --lib-bulma-button-s: var(--lib-bulma-info-s);
+  --lib-bulma-button-background-l: var(--lib-bulma-info-l);
+  --lib-bulma-button-border-l: var(--lib-bulma-info-l);
+  --lib-bulma-button-border-width: 0px;
+  --lib-bulma-button-color-l: var(--lib-bulma-info-invert-l);
+  --lib-bulma-button-outer-shadow-a: 0;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-info, .form-kit__alert.alert-info):not(._):focus-visible {
+  --lib-bulma-button-border-width: 1px;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-info, .form-kit__alert.alert-info):not(._)[disabled] {
+  background-color: var(--lib-bulma-info);
+  border-color: var(--lib-bulma-info);
+  box-shadow: none;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-success, .form-kit__alert.alert-success):not(._) {
+  --lib-bulma-button-h: var(--lib-bulma-success-h);
+  --lib-bulma-button-s: var(--lib-bulma-success-s);
+  --lib-bulma-button-background-l: var(--lib-bulma-success-l);
+  --lib-bulma-button-border-l: var(--lib-bulma-success-l);
+  --lib-bulma-button-border-width: 0px;
+  --lib-bulma-button-color-l: var(--lib-bulma-success-invert-l);
+  --lib-bulma-button-outer-shadow-a: 0;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-success, .form-kit__alert.alert-success):not(._):focus-visible {
+  --lib-bulma-button-border-width: 1px;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-success, .form-kit__alert.alert-success):not(._)[disabled] {
+  background-color: var(--lib-bulma-success);
+  border-color: var(--lib-bulma-success);
+  box-shadow: none;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-warning, .form-kit__alert.alert-warning):not(._) {
+  --lib-bulma-button-h: var(--lib-bulma-warning-h);
+  --lib-bulma-button-s: var(--lib-bulma-warning-s);
+  --lib-bulma-button-background-l: var(--lib-bulma-warning-l);
+  --lib-bulma-button-border-l: var(--lib-bulma-warning-l);
+  --lib-bulma-button-border-width: 0px;
+  --lib-bulma-button-color-l: var(--lib-bulma-warning-invert-l);
+  --lib-bulma-button-outer-shadow-a: 0;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-warning, .form-kit__alert.alert-warning):not(._):focus-visible {
+  --lib-bulma-button-border-width: 1px;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-warning, .form-kit__alert.alert-warning):not(._)[disabled] {
+  background-color: var(--lib-bulma-warning);
+  border-color: var(--lib-bulma-warning);
+  box-shadow: none;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-error, .form-kit__alert.alert-error, .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._) {
+  --lib-bulma-button-h: var(--lib-bulma-danger-h);
+  --lib-bulma-button-s: var(--lib-bulma-danger-s);
+  --lib-bulma-button-background-l: var(--lib-bulma-danger-l);
+  --lib-bulma-button-border-l: var(--lib-bulma-danger-l);
+  --lib-bulma-button-border-width: 0px;
+  --lib-bulma-button-color-l: var(--lib-bulma-danger-invert-l);
+  --lib-bulma-button-outer-shadow-a: 0;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-error, .form-kit__alert.alert-error, .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):focus-visible {
+  --lib-bulma-button-border-width: 1px;
+}
+
+:not(#_):where(:is(.btn-primary, .btn-danger, .btn-default:not(.btn-success)):not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(.alert.alert-error, .form-kit__alert.alert-error, .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._)[disabled] {
+  background-color: var(--lib-bulma-danger);
+  border-color: var(--lib-bulma-danger);
+  box-shadow: none;
+}
+
+:not(#_):where(.alert, .form-kit__alert):not(._) {
+  --lib-bulma-notification-h: var(--lib-bulma-scheme-h);
+  --lib-bulma-notification-s: var(--lib-bulma-scheme-s);
+  --lib-bulma-notification-background-l: var(--lib-bulma-background-l);
+  --lib-bulma-notification-color-l: var(--lib-bulma-text-strong-l);
+  --lib-bulma-notification-radius: var(--lib-bulma-radius);
+  --lib-bulma-notification-padding: 1.375em 1.5em;
+  background-color: hsl(var(--lib-bulma-notification-h), var(--lib-bulma-notification-s), var(--lib-bulma-notification-background-l));
+  border-radius: var(--lib-bulma-notification-radius);
+  color: hsl(var(--lib-bulma-notification-h), var(--lib-bulma-notification-s), var(--lib-bulma-notification-color-l));
+  padding: var(--lib-bulma-notification-padding);
+  position: relative;
+}
+
+:not(#_):where(.alert, .form-kit__alert):not(._):where(.btn-primary:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close), .badge-notification:not(.new-topic, .d-header *)):not(._) {
+  --lib-bulma-notification-h: var(--lib-bulma-primary-h);
+  --lib-bulma-notification-s: var(--lib-bulma-primary-s);
+  --lib-bulma-notification-background-l: var(--lib-bulma-primary-l);
+  --lib-bulma-notification-color-l: var(--lib-bulma-primary-invert-l);
+}
+
+:not(#_):where(.alert, .form-kit__alert):not(._):where(.alert.alert-info, .form-kit__alert.alert-info):not(._) {
+  --lib-bulma-notification-h: var(--lib-bulma-info-h);
+  --lib-bulma-notification-s: var(--lib-bulma-info-s);
+  --lib-bulma-notification-background-l: var(--lib-bulma-info-l);
+  --lib-bulma-notification-color-l: var(--lib-bulma-info-invert-l);
+}
+
+:not(#_):where(.alert, .form-kit__alert):not(._):where(.alert.alert-success, .form-kit__alert.alert-success):not(._) {
+  --lib-bulma-notification-h: var(--lib-bulma-success-h);
+  --lib-bulma-notification-s: var(--lib-bulma-success-s);
+  --lib-bulma-notification-background-l: var(--lib-bulma-success-l);
+  --lib-bulma-notification-color-l: var(--lib-bulma-success-invert-l);
+}
+
+:not(#_):where(.alert, .form-kit__alert):not(._):where(.alert.alert-warning, .form-kit__alert.alert-warning):not(._) {
+  --lib-bulma-notification-h: var(--lib-bulma-warning-h);
+  --lib-bulma-notification-s: var(--lib-bulma-warning-s);
+  --lib-bulma-notification-background-l: var(--lib-bulma-warning-l);
+  --lib-bulma-notification-color-l: var(--lib-bulma-warning-invert-l);
+}
+
+:not(#_):where(.alert, .form-kit__alert):not(._):where(.alert.alert-error, .form-kit__alert.alert-error, .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._) {
+  --lib-bulma-notification-h: var(--lib-bulma-danger-h);
+  --lib-bulma-notification-s: var(--lib-bulma-danger-s);
+  --lib-bulma-notification-background-l: var(--lib-bulma-danger-l);
+  --lib-bulma-notification-color-l: var(--lib-bulma-danger-invert-l);
+}
+
+:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._) {
+  --lib-bulma-tag-h: var(--lib-bulma-scheme-h);
+  --lib-bulma-tag-s: var(--lib-bulma-scheme-s);
+  --lib-bulma-tag-background-l: var(--lib-bulma-background-l);
+  --lib-bulma-tag-background-l-delta: 0%;
+  --lib-bulma-tag-hover-background-l-delta: var(--lib-bulma-hover-background-l-delta);
+  --lib-bulma-tag-active-background-l-delta: var(--lib-bulma-active-background-l-delta);
+  --lib-bulma-tag-color-l: var(--lib-bulma-text-l);
+  background-color: hsl(var(--lib-bulma-tag-h), var(--lib-bulma-tag-s), calc(var(--lib-bulma-tag-background-l) + var(--lib-bulma-tag-background-l-delta)));
+  border-radius: var(--lib-bulma-radius);
+  color: hsl(var(--lib-bulma-tag-h), var(--lib-bulma-tag-s), var(--lib-bulma-tag-color-l));
+  font-size: var(--lib-bulma-size-small);
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
+  height: 2em;
+  padding-left: .75em;
+  padding-right: .75em;
+  line-height: 1.5;
+  display: inline-flex;
+}
+
+:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):where(.btn-primary:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close), .badge-notification:not(.new-topic, .d-header *)):not(._) {
+  --lib-bulma-tag-h: var(--lib-bulma-primary-h);
+  --lib-bulma-tag-s: var(--lib-bulma-primary-s);
+  --lib-bulma-tag-background-l: var(--lib-bulma-primary-l);
+  --lib-bulma-tag-color-l: var(--lib-bulma-primary-invert-l);
+}
+
+:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):where(.alert.alert-info, .form-kit__alert.alert-info):not(._) {
+  --lib-bulma-tag-h: var(--lib-bulma-info-h);
+  --lib-bulma-tag-s: var(--lib-bulma-info-s);
+  --lib-bulma-tag-background-l: var(--lib-bulma-info-l);
+  --lib-bulma-tag-color-l: var(--lib-bulma-info-invert-l);
+}
+
+:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):where(.alert.alert-success, .form-kit__alert.alert-success):not(._) {
+  --lib-bulma-tag-h: var(--lib-bulma-success-h);
+  --lib-bulma-tag-s: var(--lib-bulma-success-s);
+  --lib-bulma-tag-background-l: var(--lib-bulma-success-l);
+  --lib-bulma-tag-color-l: var(--lib-bulma-success-invert-l);
+}
+
+:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):where(.alert.alert-warning, .form-kit__alert.alert-warning):not(._) {
+  --lib-bulma-tag-h: var(--lib-bulma-warning-h);
+  --lib-bulma-tag-s: var(--lib-bulma-warning-s);
+  --lib-bulma-tag-background-l: var(--lib-bulma-warning-l);
+  --lib-bulma-tag-color-l: var(--lib-bulma-warning-invert-l);
+}
+
+:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):where(.alert.alert-error, .form-kit__alert.alert-error, .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._) {
+  --lib-bulma-tag-h: var(--lib-bulma-danger-h);
+  --lib-bulma-tag-s: var(--lib-bulma-danger-s);
+  --lib-bulma-tag-background-l: var(--lib-bulma-danger-l);
+  --lib-bulma-tag-color-l: var(--lib-bulma-danger-invert-l);
+}
+
+a:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._), button:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._) {
+  cursor: pointer;
+}
+
+a:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):hover, button:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):hover {
+  --lib-bulma-tag-background-l-delta: var(--lib-bulma-tag-hover-background-l-delta);
+}
+
+a:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):active, button:not(#_):where(.discourse-tag.box, .badge-notification:not(.new-topic, .d-header *)):not(._):active {
+  --lib-bulma-tag-background-l-delta: var(--lib-bulma-tag-active-background-l-delta);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  --lib-bulma-input-h: var(--lib-bulma-scheme-h);
+  --lib-bulma-input-s: var(--lib-bulma-scheme-s);
+  --lib-bulma-input-border-l: var(--lib-bulma-border-l);
+  --lib-bulma-input-border-l-delta: 0%;
+  --lib-bulma-input-border-color: hsl(var(--lib-bulma-input-h), var(--lib-bulma-input-s), calc(var(--lib-bulma-input-border-l) + var(--lib-bulma-input-border-l-delta)));
+  --lib-bulma-input-hover-border-l-delta: var(--lib-bulma-hover-border-l-delta);
+  --lib-bulma-input-active-border-l-delta: var(--lib-bulma-active-border-l-delta);
+  --lib-bulma-input-focus-h: var(--lib-bulma-focus-h);
+  --lib-bulma-input-focus-s: var(--lib-bulma-focus-s);
+  --lib-bulma-input-focus-l: var(--lib-bulma-focus-l);
+  --lib-bulma-input-focus-shadow-size: var(--lib-bulma-focus-shadow-size);
+  --lib-bulma-input-focus-shadow-alpha: var(--lib-bulma-focus-shadow-alpha);
+  --lib-bulma-input-color-l: var(--lib-bulma-text-strong-l);
+  --lib-bulma-input-background-l: var(--lib-bulma-scheme-main-l);
+  --lib-bulma-input-background-l-delta: 0%;
+  --lib-bulma-input-placeholder-color: hsla(var(--lib-bulma-text-h), var(--lib-bulma-text-s), var(--lib-bulma-text-strong-l), .3);
+  --lib-bulma-input-disabled-color: var(--lib-bulma-text-weak);
+  --lib-bulma-input-disabled-background-color: var(--lib-bulma-background);
+  --lib-bulma-input-disabled-border-color: var(--lib-bulma-background);
+  --lib-bulma-input-disabled-placeholder-color: hsla(var(--lib-bulma-text-h), var(--lib-bulma-text-s), var(--lib-bulma-text-weak-l), .3);
+  --lib-bulma-input-radius: var(--lib-bulma-radius);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  background-color: hsl(var(--lib-bulma-input-h), var(--lib-bulma-input-s), calc(var(--lib-bulma-input-background-l) + var(--lib-bulma-input-background-l-delta)));
+  border-color: var(--lib-bulma-input-border-color);
+  border-radius: var(--lib-bulma-input-radius);
+  color: hsl(var(--lib-bulma-input-h), var(--lib-bulma-input-s), var(--lib-bulma-input-color-l));
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  border-color: var(--lib-bulma-input-border-color) !important;
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._)::-moz-placeholder {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._)::-moz-placeholder {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._)::-webkit-input-placeholder {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._)::-webkit-input-placeholder {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):-moz-placeholder-shown {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):-moz-placeholder-shown {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):-ms-placeholder-shown {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):-ms-placeholder-shown {
+  color: var(--lib-bulma-input-placeholder-color);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):hover, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):hover {
+  --lib-bulma-input-border-l-delta: var(--lib-bulma-input-hover-border-l-delta);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):active, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):active {
+  --lib-bulma-input-border-l-delta: var(--lib-bulma-input-active-border-l-delta);
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):focus, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):focus, :not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):focus-within, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):focus-within {
+  border-color: hsl(var(--lib-bulma-input-focus-h), var(--lib-bulma-input-focus-s), var(--lib-bulma-input-focus-l));
+  box-shadow: var(--lib-bulma-input-focus-shadow-size) hsla(var(--lib-bulma-input-focus-h), var(--lib-bulma-input-focus-s), var(--lib-bulma-input-focus-l), var(--lib-bulma-input-focus-shadow-alpha));
+}
+
+:not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):focus, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):focus, :not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):focus-within, :not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):focus-within {
+  border-color: hsl(var(--lib-bulma-input-focus-h), var(--lib-bulma-input-focus-s), var(--lib-bulma-input-focus-l)) !important;
+}
+
+:not(#_)[disabled]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_)[disabled]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  background-color: var(--lib-bulma-input-disabled-background-color);
+  border-color: var(--lib-bulma-input-disabled-border-color);
+  box-shadow: none;
+  color: var(--lib-bulma-input-disabled-color);
+}
+
+:not(#_)[disabled]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._), :not(#_)[disabled]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  border-color: var(--lib-bulma-input-disabled-border-color) !important;
+}
+
+:not(#_)[disabled]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._)::-moz-placeholder {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_)[disabled]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._)::-moz-placeholder {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_)[disabled]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._)::-webkit-input-placeholder {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_)[disabled]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._)::-webkit-input-placeholder {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_)[disabled]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):-moz-placeholder-shown {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_)[disabled]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):-moz-placeholder-shown {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_)[disabled]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._):-ms-placeholder-shown {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_)[disabled]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):-ms-placeholder-shown {
+  color: var(--lib-bulma-input-disabled-placeholder-color);
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._) {
+  box-shadow: inset 0 .0625em .125em hsla(var(--lib-bulma-scheme-h), var(--lib-bulma-scheme-s), var(--lib-bulma-scheme-invert-l), .05);
+}
+
+:not(#_)[readonly]:where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_)[readonly]:where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._) {
+  box-shadow: none;
+}
+
+:not(#_):where(.btn-primary:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close), .badge-notification:not(.new-topic, .d-header *)):not(._):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_):where(.btn-primary:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close), .badge-notification:not(.new-topic, .d-header *)):not(._):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._) {
+  --lib-bulma-input-h: var(--lib-bulma-primary-h);
+  --lib-bulma-input-s: var(--lib-bulma-primary-s);
+  --lib-bulma-input-focus-h: var(--lib-bulma-primary-h);
+  --lib-bulma-input-focus-s: var(--lib-bulma-primary-s);
+  --lib-bulma-input-focus-l: var(--lib-bulma-primary-l);
+  --lib-bulma-input-border-l: var(--lib-bulma-primary-l);
+}
+
+:not(#_):where(.alert.alert-info, .form-kit__alert.alert-info):not(._):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_):where(.alert.alert-info, .form-kit__alert.alert-info):not(._):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._) {
+  --lib-bulma-input-h: var(--lib-bulma-info-h);
+  --lib-bulma-input-s: var(--lib-bulma-info-s);
+  --lib-bulma-input-focus-h: var(--lib-bulma-info-h);
+  --lib-bulma-input-focus-s: var(--lib-bulma-info-s);
+  --lib-bulma-input-focus-l: var(--lib-bulma-info-l);
+  --lib-bulma-input-border-l: var(--lib-bulma-info-l);
+}
+
+:not(#_):where(.alert.alert-success, .form-kit__alert.alert-success):not(._):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_):where(.alert.alert-success, .form-kit__alert.alert-success):not(._):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._) {
+  --lib-bulma-input-h: var(--lib-bulma-success-h);
+  --lib-bulma-input-s: var(--lib-bulma-success-s);
+  --lib-bulma-input-focus-h: var(--lib-bulma-success-h);
+  --lib-bulma-input-focus-s: var(--lib-bulma-success-s);
+  --lib-bulma-input-focus-l: var(--lib-bulma-success-l);
+  --lib-bulma-input-border-l: var(--lib-bulma-success-l);
+}
+
+:not(#_):where(.alert.alert-warning, .form-kit__alert.alert-warning):not(._):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_):where(.alert.alert-warning, .form-kit__alert.alert-warning):not(._):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._) {
+  --lib-bulma-input-h: var(--lib-bulma-warning-h);
+  --lib-bulma-input-s: var(--lib-bulma-warning-s);
+  --lib-bulma-input-focus-h: var(--lib-bulma-warning-h);
+  --lib-bulma-input-focus-s: var(--lib-bulma-warning-s);
+  --lib-bulma-input-focus-l: var(--lib-bulma-warning-l);
+  --lib-bulma-input-border-l: var(--lib-bulma-warning-l);
+}
+
+:not(#_):where(.alert.alert-error, .form-kit__alert.alert-error, .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._), :not(#_):where(.alert.alert-error, .form-kit__alert.alert-error, .btn-danger:not(.btn-flat, .btn-transparent, .btn-link, .btn-icon, .no-text, .select-kit-header, .toolbar__button, .btn-social, .fk-d-menu__trigger.btn-icon, .dropdown-menu .btn, .d-header-icons .btn, .post-controls .btn, .sidebar-wrapper .btn, .d-toggle-switch .btn, .modal-close)):not(._):where(input:is([type="text"], [type="password"], [type="email"], [type="number"], [type="url"], [type="tel"], [type="search"]):not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *)):not(._) {
+  --lib-bulma-input-h: var(--lib-bulma-danger-h);
+  --lib-bulma-input-s: var(--lib-bulma-danger-s);
+  --lib-bulma-input-focus-h: var(--lib-bulma-danger-h);
+  --lib-bulma-input-focus-s: var(--lib-bulma-danger-s);
+  --lib-bulma-input-focus-l: var(--lib-bulma-danger-l);
+  --lib-bulma-input-border-l: var(--lib-bulma-danger-l);
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  --lib-bulma-textarea-padding: var(--lib-bulma-control-padding-horizontal);
+  --lib-bulma-textarea-max-height: 40em;
+  --lib-bulma-textarea-min-height: 8em;
+  padding: var(--lib-bulma-textarea-padding);
+  resize: vertical;
+  display: block;
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._) {
+  padding: var(--lib-bulma-textarea-padding) !important;
+}
+
+:not(#_):where(textarea:not(#reply-title, .sidebar-search__input, .sidebar__edit-navigation-menu__filter-input-field, .topic-query-filter__filter-term, .search-menu input, .select-kit input, .filter-input, .multi-select-header input, .d-multi-select input, .ace_text-input, .d-editor-textarea-wrapper *):not(.d-editor-input, .chat-composer__input)):not(._):not(._) {
+  max-height: var(--lib-bulma-textarea-max-height);
+  min-height: var(--lib-bulma-textarea-min-height);
+}
+
+:not(#_):where(.form-kit__container-title, .control-group > .control-label:not(.user-preferences *)):not(._) {
+  color: var(--lib-bulma-label-color);
+  font-size: var(--lib-bulma-size-normal);
+  font-weight: var(--lib-bulma-weight-semibold);
+  display: block;
+}
+
+:not(#_):not(#_):is(.login-fullpage, .signup-fullpage, .invites-show, .password-reset-page)
+    .input-group
+    input:is([type="text"], [type="password"], [type="email"], [type="number"]) {
+    z-index: auto;
+    width: 100%;
+    height: auto;
+    padding: 0.75em 0.77em !important;
+    font-size: inherit;
+    line-height: normal;
+}
+:not(#_):not(#_):is(.alert, .form-kit__errors-summary) a:not(.btn) {
+    color: inherit;
+    text-decoration: underline;
+}
+:not(#_):not(#_).d-shortcut__key {
+    color: var(--primary);
+}
+:not(#_):not(#_).extra-hint {
+    color: var(--dt-muted);
+}
+:not(#_):not(#_).directory-table .me .directory-table__cell {
+    --highlight-low-or-medium: color-mix(in srgb, var(--highlight) 15%, var(--dt-page));
+    --primary-medium: var(--primary);
+}
+:not(#_):not(#_):is(.search-container, .user-main) .warning {
+    background-color: var(--danger);
+    color: var(--secondary);
+}
+:not(#_):not(#_):is(.sidebar-section-link, .btn-flat, .alert a):focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: -2px;
+}
+:not(#_):not(#_).search-bar .search-cta {
+    flex-shrink: 0;
+}
+nav:not(#_):not(#_).post-controls .fade-out {
+    opacity: 1;
+}
+:not(#_):not(#_).admin-area .sidebar-wrapper .admin-panel {
+    --d-sidebar-admin-background: var(--dt-sidebar);
+    --d-sidebar-active-background: var(--dt-selected);
+    --d-sidebar-highlight-background: var(--dt-hover);
+}
+:not(#_):not(#_).nav-pills > li > a.active::after {
+    background-color: var(--dt-nav-line, transparent);
+}
+:not(#_):not(#_):is(.category-drop, .tag-drop).has-selection .select-kit-header {
+    border-color: var(--dt-link);
+}
+:not(#_):not(#_).sidebar-wrapper {
+    box-shadow: 0 0 0 100vmax var(--d-sidebar-background);
+    clip-path: inset(0 0 0 -100vmax);
+}
+html:not(#_):not(#_).rtl .sidebar-wrapper {
+    clip-path: inset(0 -100vmax 0 0);
+}
+:not(#_):not(#_).menu-panel {
+    --d-sidebar-background: var(--dt-page);
+    --d-sidebar-footer-fade: var(--dt-page);
+}
+:not(#_):not(#_).d-combo-button.--has-menu .d-combo-button-button {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+:not(#_):not(#_):is(.login-fullpage, .signup-fullpage, .invites-show, .password-reset-page)
+    :is(.login-page-cta, .signup-page-cta)
+    .btn-primary {
+    box-sizing: border-box;
+    width: 100%;
+}
+
